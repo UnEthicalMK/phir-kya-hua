@@ -1,0 +1,1060 @@
+{
+ "about": "Tellings of short pages, for trying out how Bittu checks a story. The pages and the tellings were written for this project. \"first\" and \"fresh\" are plain tellings. In \"talk\" people add opinions and things they know from elsewhere, and make small slips, the way they do when they talk. Under \"answers\" the reader has told the start (\"before\") and now answers his question (\"asked\"). In \"reminders\" he has forgotten something and asks about it the next evening. The pages are the ones above.",
+ "first": [
+  {
+   "page": "idgah",
+   "paragraphs": [
+    "मेले में हामिद के दोस्तों ने मिट्टी के खिलौने ख़रीदे। महमूद ने सिपाही लिया, मोहसिन ने भिश्ती और नूरे ने वकील। फिर सबने मिठाइयाँ खाईं। हामिद के पास सिर्फ़ तीन पैसे थे। उसका मन ललचाया, पर उसने कुछ नहीं लिया।",
+    "आगे लोहे की एक दुकान थी। वहाँ चिमटे रखे थे। हामिद को याद आया कि दादी के पास चिमटा नहीं है। तवे से रोटी उतारते समय उनकी उँगलियाँ जल जाती हैं।",
+    "दुकानदार ने पहले छह पैसे माँगे, फिर पाँच। हामिद ने हिम्मत करके पूछा, “तीन पैसे लोगे?” और डाँट के डर से आगे बढ़ गया। दुकानदार ने उसे वापस बुलाया और चिमटा दे दिया।",
+    "दोस्त हँसे, “अरे पगले, चिमटे का क्या करेगा?” हामिद ने चिमटा बंदूक की तरह कंधे पर रखा और बोला, “तुम्हारे खिलौने गिरते ही टूट जाएँगे। मेरा चिमटा बहादुर है!” थोड़ी देर में सब उसका चिमटा पकड़कर देखना चाहते थे।",
+    "घर पहुँचते ही दादी अमीना ने उसे गोद में उठा लिया। तभी उनकी नज़र चिमटे पर पड़ी। उन्होंने छाती पीट ली। “दोपहर हो गई, न कुछ खाया, न पिया! पूरे मेले में तुझे यही मिला?”",
+    "हामिद ने धीरे से कहा, “तुम्हारी उँगलियाँ तवे से जल जाती थीं, इसलिए ले आया।” दादी का सारा ग़ुस्सा पिघल गया। वे रोने लगीं और हामिद को दुआएँ देने लगीं। हामिद समझ नहीं पाया कि दादी रो क्यों रही हैं।"
+   ],
+   "tellings": [
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "हामिद मेले में गया था। उसके पास तीन ही पैसे थे। दोस्तों ने खिलौने लिए पर उसने चिमटा लिया क्योंकि रोटी बनाते समय दादी की उंगलियां जल जाती थीं। घर आया तो दादी पहले गुस्सा हुईं फिर उसकी बात सुनकर रोने लगीं।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "आखिर में दादी रो पड़ीं। पता है क्यों? हामिद ने अपने लिए ना मिठाई ली, ना खिलौना। वो दादी के लिए चिमटा लाया था ताकि तवे पर उनका हाथ ना जले।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "हामिद ने मेले में खिलौना लिया। अरे नहीं नहीं, खिलौने तो दोस्तों ने लिए थे। हामिद ने चिमटा लिया दादी के लिए। उनकी उंगलियां जल जाती थी ना। दादी ने पहले डांटा, फिर रो पड़ी।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "तो हामिद ने अपने सारे पैसे एक चिमटे पे स्पेंड कर दिए, टॉयस पे नहीं। एक्चुअली रोटी बनाते टाइम उसकी दादी के फिंगर्स बर्न हो जाते थे। ग्रैंडमा पहले तो एंग्री हुईं, बट फिर इमोशनल हो गईं और रोने लगीं।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "हामिद के अम्मी-अब्बू नहीं थे। वो दादी अमीना के साथ रहता था। वो गांव के लड़कों के साथ पैदल ईदगाह गया था। वहां से वो दादी के लिए चिमटा लाया क्योंकि उनके हाथ जलते थे। दादी ने पहले छाती पीटी फिर दुआएं देते हुए रोने लगीं।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "हामिद ने मेले में 3 पैसे का खिलौना खरीदा। घर आया तो दादी पहले गुस्सा हुईं और फिर रो पड़ीं।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "हामिद को चिमटा चाहिए था पर उसके पैसे कम पड़ गए, तो मोहसिन ने चिमटा खरीदकर उसे दे दिया। वो दादी के लिए लाया क्योंकि उनकी उंगलियां जलती थीं और दादी रो पड़ीं।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "हामिद चिमटा लेकर घर आया क्योंकि रोटी बनाते समय उसकी अम्मी की उंगलियां जल जाती थीं। अम्मी पहले गुस्सा हुईं फिर रोने लगीं।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "हामिद ने 3 पैसे में चिमटा लिया क्योंकि उसे उसकी बंदूक बनाकर खेलना था। घर पर दादी पहले गुस्सा हुईं फिर रो पड़ीं।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "हामिद दादी के लिए चिमटा लाया क्योंकि उनकी उंगलियां जल जाती थीं। पर दादी आखिर तक गुस्सा रहीं और इसलिए रोईं कि उसने सारे पैसे बर्बाद कर दिए।"
+    },
+    {
+     "kind": "right",
+     "lang": "bn-IN",
+     "text": "হামেদ 3 পয়সা দিয়ে একটা চিমটে কিনল, কারণ রুটি বানানোর সময় দাদির আঙুল পড়ে যেত। দাদি প্রথমে রাগ করলেন, তারপর কেঁদে ফেললেন।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "bn-IN",
+     "text": "হামেদ 3 পয়সা দিয়ে একটা খেলনা কিনল। দাদি প্রথমে রাগ করলেন, তারপর কেঁদে ফেললেন।"
+    },
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "Hamid bought a pair of tongs for 3 paise because his grandma's fingers used to burn when she made rotis. Grandma was angry at first, and then she started to cry."
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "Hamid bought a toy for 3 paise. Grandma was angry at first, and then she started to cry."
+    },
+    {
+     "kind": "right",
+     "lang": "gu-IN",
+     "text": "હામિદે 3 પૈસામાં ચીપિયો ખરીદ્યો, કારણ કે રોટલી બનાવતી વખતે દાદીની આંગળીઓ દાઝી જતી હતી. દાદી પહેલાં તો ગુસ્સે થયા, પછી રડી પડ્યા."
+    },
+    {
+     "kind": "wrong",
+     "lang": "gu-IN",
+     "text": "હામિદે 3 પૈસામાં રમકડું ખરીદ્યું. દાદી પહેલાં તો ગુસ્સે થયા, પછી રડી પડ્યા."
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "हामिद ने 3 पैसे में चिमटा खरीदा क्योंकि रोटी बनाते समय दादी की उंगलियां जल जाती थीं। दादी पहले तो गुस्सा हुईं, फिर रो पड़ीं।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "हामिद ने 3 पैसे में खिलौना खरीदा। दादी पहले तो गुस्सा हुईं फिर रो पड़ीं।"
+    },
+    {
+     "kind": "right",
+     "lang": "kn-IN",
+     "text": "ಹಮೀದ್ 3 ಪೈಸೆಗೆ ಒಂದು ಇಕ್ಕಳು ತಗೊಂಡ, ಯಾಕಂದ್ರೆ ರೊಟ್ಟಿ ಮಾಡುವಾಗ ಅಜ್ಜಿಯ ಬೆರಳು ಸುಟ್ಟು ಹೋಗ್ತಿತ್ತು. ಅಜ್ಜಿ ಮೊದಲು ಕೋಪ ಮಾಡಿಕೊಂಡ್ರು, ಆಮೇಲೆ ಅತ್ತುಬಿಟ್ರು."
+    },
+    {
+     "kind": "wrong",
+     "lang": "kn-IN",
+     "text": "ಹಮೀದ್ ಮೂರು ಪೈಸೆಗೆ ಒಂದು ಆಟಿಕೆ ತಗೊಂಡ. ಅಜ್ಜಿ ಮೊದಲು ಕೋಪ ಮಾಡಿಕೊಂಡ್ರು, ಆಮೇಲೆ ಅತ್ತುಬಿಟ್ರು."
+    },
+    {
+     "kind": "right",
+     "lang": "ml-IN",
+     "text": "ഹമീദ് മൂന്ന് പൈസയ്ക്ക് ഒരു ചവണ വാങ്ങി. കാരണം റൊട്ടി ഉണ്ടാക്കുമ്പോൾ മുത്തശ്ശിയുടെ വിരൽ പൊള്ളുമായിരുന്നു. മുത്തശ്ശി ആദ്യം ദേഷ്യപ്പെട്ടു. പിന്നെ കരഞ്ഞുപോയി."
+    },
+    {
+     "kind": "wrong",
+     "lang": "ml-IN",
+     "text": "ഹമീദ് മൂന്ന് പൈസയ്ക്ക് ഒരു കളിപ്പാട്ടം വാങ്ങി. മുത്തശ്ശി ആദ്യം ദേഷ്യപ്പെട്ടു, പിന്നെ കരഞ്ഞുപോയി."
+    },
+    {
+     "kind": "right",
+     "lang": "mr-IN",
+     "text": "हमीदने 3 पैशांत चिमटा विकत घेतला, कारण पोळ्या करताना आजीची बोटं भाजायची. आजी आधी रागावली, मग रडू लागली."
+    },
+    {
+     "kind": "wrong",
+     "lang": "mr-IN",
+     "text": "हमीदने तीन पैशांत खेळणं विकत घेतलं. आजी आधी रागावली, मग रडू लागली."
+    },
+    {
+     "kind": "right",
+     "lang": "od-IN",
+     "text": "ହମିଦ୍ 3 ପଇସାରେ ଗୋଟିଏ ଚିମୁଟା କିଣିଲା, କାରଣ ରୁଟି କଲାବେଳେ ଜେଜେମାଙ୍କ ଆଙ୍ଗୁଠି ପୋଡ଼ି ଯାଉଥିଲା। ଜେଜେମା ପ୍ରଥମେ ରାଗିଗଲେ, ତା'ପରେ କାନ୍ଦି ପକାଇଲେ।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "od-IN",
+     "text": "ହମିଦ୍ 3 ପଇସାରେ ଗୋଟିଏ ଖେଳଣା କିଣିଲା। ଜେଜେ ପ୍ରଥମେ ରାଗିଗଲେ, ତା'ପରେ କାନ୍ଦି ପକାଇଲେ।"
+    },
+    {
+     "kind": "right",
+     "lang": "pa-IN",
+     "text": "ਹਾਮਿਦ ਨੇ 3 ਪੈਸਿਆਂ ਵਿੱਚ ਚਿਮਟਾ ਖਰੀਦਿਆ, ਕਿਉਂਕਿ ਰੋਟੀ ਬਣਾਉਂਦੇ ਵੇਲੇ ਦਾਦੀ ਦੀਆਂ ਉਂਗਲਾਂ ਸੜ ਜਾਂਦੀਆਂ ਸਨ। ਦਾਦੀ ਪਹਿਲਾਂ ਤਾਂ ਗੁੱਸੇ ਹੋਈ, ਫਿਰ ਰੋ ਪਈ।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "pa-IN",
+     "text": "ਹਾਮਿਦ ਨੇ 3 ਪੈਸਿਆਂ ਵਿੱਚ ਖਿਡੌਣਾ ਖਰੀਦਿਆ। ਦਾਦੀ ਪਹਿਲਾਂ ਤਾਂ ਗੁੱਸੇ ਹੋਈ, ਫਿਰ ਰੋ ਪਈ।"
+    },
+    {
+     "kind": "right",
+     "lang": "ta-IN",
+     "text": "ஹமிது மூணு பைசாவுக்கு ஒரு இடுக்கி வாங்கினான். ஏன்னா ரொட்டி சுடும்போது பாட்டியோட விரல் சுட்டுடும். பாட்டி முதல்ல கோபப்பட்டாங்க. அப்புறம் அழுதுட்டாங்க."
+    },
+    {
+     "kind": "wrong",
+     "lang": "ta-IN",
+     "text": "ஹமீது 3 பைசாவுக்கு ஒரு பொம்மை வாங்கினான். பாட்டி முதல்ல கோபப்பட்டாங்க, அப்புறம் அழுதுட்டாங்க."
+    },
+    {
+     "kind": "right",
+     "lang": "ta-IN",
+     "text": "ஹமீது த்ரீ பைசாக்கு ஒரு டோங் வாங்கினான். பிகாஸ் பாட்டி ரொட்டி பண்ணும்போது அவங்க ஃபிங்கர்ஸ் பர்ன் ஆகும். பாட்டி ஃபர்ஸ்ட் கோபப்பட்டாங்க, அப்புறம் அழுதுட்டாங்க."
+    },
+    {
+     "kind": "wrong",
+     "lang": "ta-IN",
+     "text": "ஹமீது த்ரீ பேசைக்கு ஒரு டாய் வாங்கினான். பாட்டி ஃபர்ஸ்ட் கோபப்பட்டாங்க, அப்புறம் அழுதுட்டாங்க."
+    },
+    {
+     "kind": "right",
+     "lang": "te-IN",
+     "text": "హమీద్ మూడు పైసలకు ఒక పటకారు కొన్నాడు. ఎందుకంటే రొట్టెలు చేసేటప్పుడు నానమ్మ వేళ్ళు కాలిపోయేవి. నానమ్మ మొదట కోప్పడింది, తర్వాత ఏడ్చేసింది."
+    },
+    {
+     "kind": "wrong",
+     "lang": "te-IN",
+     "text": "హమీద్ మూడు పైసలకు ఒక బొమ్మ కొన్నాడు. నానమ్మ మొదట కొప్పడింది, తర్వాత ఏడ్చేసింది."
+    }
+   ]
+  },
+  {
+   "page": "monsoon",
+   "paragraphs": [
+    "Every year, around the first of June, fishermen in Kerala pull their boats up on the sand. They are not on holiday. They are waiting for the monsoon.",
+    "All through April and May the land has been baking. Land heats up faster than the sea, so the hot air over it rises, and the cooler, wet air from the Arabian Sea rushes in to fill the space.",
+    "When this wet wind meets the hills called the Western Ghats, it has nowhere to go but up. High air is cold, and cold air cannot hold much water, so the rain pours down on the Kerala side.",
+    "On the other side of the hills, in parts of Tamil Nadu, the same wind arrives dry. That is why two towns only sixty kilometres apart can have a soaking June and a dusty one.",
+    "Tamil Nadu gets its turn later. In October the wind turns around, picks up water from the Bay of Bengal, and brings Chennai its heavy rain."
+   ],
+   "tellings": [
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "So in Kerala the fishermen stop going to sea around June because the monsoon is coming. The wind comes from the sea, hits the mountains, goes up, gets cold and it rains. Tamil Nadu gets its rain later, around October."
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "जून के शुरू में केरल के मछुआरे नाव किनारे पर खींच लेते हैं, क्योंकि मानसून आने वाला होता है। समुद्र की गीली हवा पहाड़ों से टकराकर ऊपर जाती है, ठंडी होती है और बारिश हो जाती है। चेन्नई में बारिश अक्टूबर में होती है।"
+    },
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "It's about why Kerala gets rain first. The wet wind from the sea climbs the Western Ghats and drops all its water there. The other side stays dry."
+    },
+    {
+     "kind": "right",
+     "lang": "ta-IN",
+     "text": "கேரளாவுல ஜூன் மாசம் மழை முதல்ல வரும். கடல்லேருந்து வர ஈரக் காத்து மலையில மோதி மேல போகும், குளிர்ந்து மழையா கொட்டும். சென்னைக்கு அக்டோபர்லதான் மழை, அப்போ காத்து திரும்பி வங்காள விரிகுடாலேருந்து வரும்."
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "The fishermen in Kerala pull up their boats because it's a festival holiday and nobody works in June. Then the wind hits the hills and it rains.",
+     "mistake": "fishermen"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "केरल में मछुआरे मानसून का इंतज़ार करते हैं। हवा रेगिस्तान से आती है, एकदम सूखी, और पहाड़ों से नीचे उतरकर बारिश करती है।",
+     "mistake": "hills"
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "Kerala gets rain in June when the wet wind goes up the hills. Chennai gets its heavy rain at the same time in June, from the same wind.",
+     "mistake": "chennai"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "फिशरमैन जून में बोट किनारे पे रखते हैं क्योंकि मानसून आता है। फिर हवा घाट से टकराती है और बारिश तमिलनाडु की तरफ़ गिरती है, केरल सूखा रह जाता है।",
+     "mistake": "hills"
+    }
+   ]
+  },
+  {
+   "page": "ponni",
+   "paragraphs": [
+    "பொன்னிக்கு எட்டு வயசு. பள்ளிக்கூடம் போற வழியில ஒரு கால் ஊனமான நாய்க்குட்டியைப் பார்த்தா. அதை யாரும் கவனிக்கவே இல்ல.",
+    "பொன்னி தன்னோட மதிய சாப்பாட்டுல இருந்த இட்லியை அதுக்குக் கொடுத்தா. அன்னைக்கு அவ பசியோடவே பாடம் படிச்சா.",
+    "அடுத்த நாள் காலையில நாய்க்குட்டி அதே இடத்துல காத்திருந்துச்சு. பொன்னி அதுக்கு ‘மணி’னு பேர் வெச்சா.",
+    "ஒரு நாள் ராத்திரி பெரிய மழை. பொன்னியோட அப்பா மீன் பிடிக்கப் போனவர் திரும்பி வரல. ஊரே தேடுச்சு.",
+    "மணி நொண்டிக்கிட்டே கடற்கரைக்கு ஓடி, ஒரு பாறைக்குப் பின்னால நின்னு குரைச்சுது. அங்கதான் அப்பா மயங்கிக் கிடந்தார்.",
+    "அப்பா கண் முழிச்சதும் முதல்ல கேட்டது, ‘இந்த நாய்க்குட்டி யாரோடது?’ பொன்னி சிரிச்சுக்கிட்டே சொன்னா, ‘நம்மளோடது.’"
+   ],
+   "tellings": [
+    {
+     "kind": "right",
+     "lang": "ta-IN",
+     "text": "பொன்னி ஸ்கூல் போற வழியில ஒரு நொண்டி நாய்க்குட்டியைப் பார்த்து அதுக்கு தன்னோட இட்லியைக் கொடுத்தா. அப்புறம் ஒரு நாள் மழையில அவ அப்பா காணாமப் போனாரு, அந்த நாய்தான் கண்டுபிடிச்சுது. கடைசில அது அவங்க வீட்டு நாய் ஆயிடுச்சு."
+    },
+    {
+     "kind": "right",
+     "lang": "ta-IN",
+     "text": "ஒரு லிட்டில் கேர்ள் பொன்னி, அவ லஞ்ச்சை ஒரு பப்பிக்கு குடுத்தா. அந்த பப்பி அவ அப்பாவை பீச்ல கண்டுபிடிச்சு சேவ் பண்ணுச்சு."
+    },
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "Ponni shares her lunch with a lame puppy. Later when her father doesn't come back from fishing, the puppy finds him behind a rock on the beach. At the end she tells him the dog is ours."
+    },
+    {
+     "kind": "right",
+     "lang": "ml-IN",
+     "text": "പൊന്നി ഒരു മുടന്തൻ നായ്ക്കുട്ടിക്ക് സ്വന്തം ഇഡ്ഡലി കൊടുത്തു. പിന്നെ മഴയുള്ള രാത്രി അച്ഛനെ കാണാതായപ്പോൾ ആ നായ്ക്കുട്ടിയാണ് കണ്ടുപിടിച്ചത്."
+    },
+    {
+     "kind": "wrong",
+     "lang": "ta-IN",
+     "text": "பொன்னி நாய்க்குட்டியைப் பார்த்து பயந்து கல்லால அடிச்சா. அப்புறம் அவ அப்பா காணாமப் போனப்போ அந்த நாய் கண்டுபிடிச்சுது.",
+     "mistake": "feeds"
+    },
+    {
+     "kind": "wrong",
+     "lang": "ta-IN",
+     "text": "பொன்னி தன் இட்லியை நாய்க்குட்டிக்கு கொடுத்தா. மழை ராத்திரியில நாய்க்குட்டி காணாமப் போச்சு, அப்பா போய் அதைக் கண்டுபிடிச்சாரு.",
+     "mistake": "rescue"
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "Ponni gave her lunch to a puppy and it found her father after the storm. But when he woke up he was angry and told her to chase the dog away.",
+     "mistake": "ending"
+    },
+    {
+     "kind": "wrong",
+     "lang": "ta-IN",
+     "text": "பொன்னி பப்பிக்கு இட்லி குடுத்தா. அப்பா மழையில மிஸ் ஆனப்போ, போலீஸ்தான் அவரை கண்டுபிடிச்சாங்க.",
+     "mistake": "rescue"
+    }
+   ]
+  }
+ ],
+ "fresh": [
+  {
+   "page": "bus",
+   "paragraphs": [
+    "The bus to Madurai had already left when Selvi reached the stand, her wedding sari still wrapped in newspaper under her arm.",
+    "“Next one is at six in the morning,” said the tea seller without looking up. “Sit. Nobody steals a bench.”",
+    "Selvi sat. She had told her mother she was going to the tailor. She had not said that she was going to give the sari back.",
+    "The tea seller brought her a glass she had not asked for. “My daughter also ran,” he said. “She writes every month. She teaches in Trichy now.”",
+    "Selvi laughed for the first time that week. “I'm not running, anna. I'm only returning a sari. The boy's family asked for a scooter, and my father was about to sell our cow.”",
+    "The old man thought about this. Then he took the money for the tea out of his own pocket, put it in his own tin, and said, “Paid.”",
+    "When the six o'clock bus came, he woke her, and he carried the sari to the window himself."
+   ],
+   "tellings": [
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "So Selvi misses her bus and has to wait the whole night at the bus stand. There's a tea seller who's kind to her. She's going to give back her wedding sari because the groom's side wanted a scooter. In the morning he wakes her up for the bus."
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "सेल्वी की बस छूट जाती है। वो अपनी शादी की साड़ी लौटाने जा रही है, क्योंकि लड़के वालों ने स्कूटर माँगा था और उसके पापा गाय बेचने वाले थे। चाय वाला उसे चाय पिलाता है और पैसे भी नहीं लेता।"
+    },
+    {
+     "kind": "right",
+     "lang": "ta-IN",
+     "text": "செல்வி பஸ்ஸை மிஸ் பண்ணிட்டா. டீக்கடைக்காரர் அவளுக்கு டீ குடுத்தாரு, அவரோட பொண்ணும் இப்படி வீட்டை விட்டுப் போனதா சொன்னாரு. ஆனா செல்வி ஓடிப் போகல, புடவையைத் திருப்பிக் குடுக்கத்தான் போறா."
+    },
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "Um, there's this girl, she's at the bus stand at night... she lied to her mother, said she was going to the tailor. And the tea uncle thinks she ran away like his daughter. No no, she's returning the sari."
+    },
+    {
+     "kind": "right",
+     "lang": "te-IN",
+     "text": "సెల్వి బస్సు మిస్ అయింది. టీ అమ్మే ఆయన తన కూతురి గురించి చెప్పాడు, ఆమె ఇప్పుడు తిరుచ్చిలో టీచర్. పొద్దున్న బస్సు వచ్చినప్పుడు ఆయనే సెల్విని లేపాడు."
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "Selvi misses the bus. She's running away to marry a boy her father doesn't like, and the tea seller helps her.",
+     "mistake": "para5 runs to marry"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "सेल्वी की बस छूट गई। चाय वाले ने उससे चाय के पैसे माँगे और उसके पास पैसे नहीं थे, तो उसने साड़ी बेच दी।",
+     "mistake": "para6 asked money, sold sari"
+    },
+    {
+     "kind": "wrong",
+     "lang": "ta-IN",
+     "text": "செல்வியோட அப்பா ஸ்கூட்டர் வாங்கணும்னு ஆசைப்பட்டாரு, அதுக்காகத்தான் அவ புடவையை விக்கப் போறா.",
+     "mistake": "para5 father wanted scooter"
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "The tea seller's daughter died, so he's very sad, and he treats Selvi like his daughter. Next morning he wakes her up for the bus.",
+     "mistake": "para4 daughter died"
+    },
+    {
+     "kind": "wrong",
+     "lang": "kn-IN",
+     "text": "ಸೆಲ್ವಿ ಬಸ್ ಸ್ಟ್ಯಾಂಡ್‌ನಲ್ಲಿ ಕಾಯ್ತಾ ಇದ್ಲು. ಬೆಳಿಗ್ಗೆ ಬಸ್ ಬಂದಾಗ ಟೀ ಮಾರುವವನು ಅವಳನ್ನ ಎಬ್ಬಿಸಲಿಲ್ಲ, ಬಸ್ ಮತ್ತೆ ಹೋಗಿಬಿಡ್ತು.",
+     "mistake": "para7 did not wake her"
+    }
+   ]
+  },
+  {
+   "page": "baoli",
+   "paragraphs": [
+    "गुजरात और राजस्थान में बरसात साल में बस कुछ हफ़्ते होती है। बाक़ी महीनों के लिए पानी बचाकर रखना पड़ता था। इसलिए लोगों ने बावड़ियाँ बनाईं।",
+    "बावड़ी कुएँ जैसी होती है, पर उसमें नीचे तक सीढ़ियाँ जाती हैं। जब पानी का स्तर गिरता, तो लोग कुछ सीढ़ियाँ और उतरकर पानी भर लेते।",
+    "नीचे की हवा ठंडी रहती थी। इसलिए दोपहर में मुसाफ़िर वहीं रुककर आराम करते थे। औरतें पानी भरने आतीं और घंटों बातें करतीं।",
+    "अंग्रेज़ों के ज़माने में अफ़सरों को लगा कि खुला पानी बीमारी फैलाता है। कई बावड़ियाँ बंद कर दी गईं और उनकी जगह नल और हैंडपंप आ गए।",
+    "धीरे-धीरे बावड़ियाँ कूड़े से भर गईं। अब कुछ शहरों में लोग उन्हें साफ़ कर रहे हैं, और उनमें फिर से पानी दिखने लगा है।"
+   ],
+   "tellings": [
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "बावड़ी एक तरह का कुआँ है जिसमें सीढ़ियाँ होती हैं। राजस्थान-गुजरात में बारिश कम होती है, तो लोग उसमें पानी जमा करते थे। बाद में अंग्रेज़ों ने बंद करवा दीं, और अब लोग फिर से साफ़ कर रहे हैं।"
+    },
+    {
+     "kind": "right",
+     "lang": "mr-IN",
+     "text": "गुजरात आणि राजस्थानमध्ये पाऊस कमी पडतो, म्हणून लोकांनी पायऱ्यांच्या विहिरी बांधल्या. तिथे खाली थंड असायचं, म्हणून प्रवासी दुपारी आराम करायचे."
+    },
+    {
+     "kind": "right",
+     "lang": "gu-IN",
+     "text": "વાવ એટલે પગથિયાંવાળો કૂવો. પાણી નીચે જાય તો લોકો થોડાં પગથિયાં વધારે ઊતરીને પાણી ભરતા. પછી અંગ્રેજોને લાગ્યું કે એનાથી રોગ ફેલાય છે, એટલે ઘણી વાવ બંધ કરી દીધી."
+    },
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "It's about stepwells. People could walk down to the water even when it was low. Women used to meet there and chat. Then they got filled with garbage, but now some are being cleaned."
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "तो बेसिकली ये स्टेपवेल्स के बारे में है। नीचे कूल रहता था तो ट्रैवलर्स वहाँ रेस्ट करते थे। फिर नल और हैंडपंप आ गए तो लोगों ने यूज़ करना छोड़ दिया।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "बावड़ियाँ राजाओं ने दुश्मनों से छिपने के लिए बनवाई थीं। बाद में अंग्रेज़ों ने उन्हें बंद कर दिया।",
+     "mistake": "para1 to hide from enemies"
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "Stepwells were made because it rains all year in Gujarat and they wanted to stop floods. Later they filled up with garbage.",
+     "mistake": "para1 rains all year, floods"
+    },
+    {
+     "kind": "wrong",
+     "lang": "mr-IN",
+     "text": "पायऱ्यांच्या विहिरीत खाली खूप गरम असायचं, म्हणून तिथे कोणी थांबत नसे. नंतर इंग्रजांनी त्या बंद केल्या.",
+     "mistake": "para3 hot below"
+    },
+    {
+     "kind": "wrong",
+     "lang": "bn-IN",
+     "text": "বাওলি হল সিঁড়িওয়ালা কুয়ো। ইংরেজরা এসে অনেক নতুন বাওলি বানিয়েছিল, কারণ ওরা ভাবত এই জল খুব পরিষ্কার।",
+     "mistake": "para4 British built more"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "बावड़ी में सीढ़ियाँ होती थीं। अब सारी बावड़ियाँ तोड़ दी गई हैं और वहाँ मॉल बन गए हैं।",
+     "mistake": "para5 all demolished"
+    }
+   ]
+  },
+  {
+   "page": "glasses",
+   "paragraphs": [
+    "দাদুর চশমা হারিয়ে গেছে। সারা বাড়ি খোঁজা হল, খাটের তলা, রান্নাঘর, এমনকি মুড়ির টিন। কোথাও নেই।",
+    "মিঠু জানত চশমাটা কোথায়। সে-ই ওটা লুকিয়ে রেখেছিল, স্কুলব্যাগের ভিতরে। কারণ চশমা না থাকলে দাদু খবরের কাগজ পড়তে পারেন না, আর তখন মিঠুকে কাছে ডেকে গল্প বলেন।",
+    "সেদিনও দাদু ডাকলেন, “আয় মিঠু, কাগজটা পড়ে শোনা।” মিঠু অবাক। গল্পের বদলে তাকেই পড়তে হবে!",
+    "মিঠু বানান করে করে পড়তে লাগল। দাদু চোখ বুজে শুনলেন, আর ভুল হলে আস্তে করে ঠিক করে দিলেন।",
+    "রোজ এমনই চলল। এক মাস পরে মিঠু গড়গড় করে গোটা পাতা পড়ে ফেলল।",
+    "তখন দাদু পকেট থেকে আরেকটা চশমা বের করে পরলেন। হেসে বললেন, “আমার তো দুটো চশমা ছিল রে।”"
+   ],
+   "tellings": [
+    {
+     "kind": "right",
+     "lang": "bn-IN",
+     "text": "মিঠু দাদুর চশমা লুকিয়ে রেখেছিল যাতে দাদু গল্প বলেন। কিন্তু দাদু ওকে দিয়েই কাগজ পড়ালেন। এক মাসে মিঠু পড়তে শিখে গেল। শেষে দেখা গেল দাদুর আরেকটা চশমা ছিল।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "मिठू ने दादाजी का चश्मा अपने स्कूल बैग में छिपा दिया था। दादाजी ने उससे रोज़ अख़बार पढ़वाया और वो अच्छे से पढ़ना सीख गया। मज़ेदार बात, दादाजी के पास दूसरा चश्मा था!"
+    },
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "Everyone was searching for Grandpa's glasses, but Mithu had hidden them. He wanted stories. Instead he had to read the paper aloud every day, and he got really good at it."
+    },
+    {
+     "kind": "right",
+     "lang": "od-IN",
+     "text": "ମିଠୁ ଜେଜେଙ୍କ ଚଷମା ଲୁଚେଇ ଦେଇଥିଲା। ଜେଜେ ତାକୁ ଖବରକାଗଜ ପଢ଼ିବାକୁ କହିଲେ। ଶେଷରେ ଜେଜେ ପକେଟରୁ ଆଉ ଗୋଟିଏ ଚଷମା ବାହାର କଲେ।"
+    },
+    {
+     "kind": "right",
+     "lang": "bn-IN",
+     "text": "ওই যে... দাদুর চশমা হারিয়ে গেল, মানে হারায়নি, মিঠু লুকিয়েছিল। তারপর দাদু ওকে পড়তে বললেন, ভুল হলে ঠিক করে দিতেন।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "bn-IN",
+     "text": "দাদুর চশমা একটা বাঁদর নিয়ে পালিয়ে গিয়েছিল। তাই মিঠু দাদুকে রোজ কাগজ পড়ে শোনাত।",
+     "mistake": "para2 monkey took them"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "मिठू ने चश्मा छिपाया क्योंकि वो दादाजी से नाराज़ था। फिर दादाजी ने उससे अख़बार पढ़वाया।",
+     "mistake": "para2 hid out of anger"
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "Mithu hid the glasses. Grandpa then told him a new story every night for a month, and at the end Mithu gave the glasses back.",
+     "mistake": "para3 grandpa told stories"
+    },
+    {
+     "kind": "wrong",
+     "lang": "bn-IN",
+     "text": "মিঠু চশমা লুকিয়েছিল। দাদু ওকে দিয়ে কাগজ পড়ালেন, কিন্তু মিঠু শেষ পর্যন্ত পড়তে শিখল না, তাই দাদু খুব রেগে গেলেন।",
+     "mistake": "para5 never learned, angry"
+    },
+    {
+     "kind": "wrong",
+     "lang": "ta-IN",
+     "text": "மிட்டு தாத்தாவோட கண்ணாடியை ஒளிச்சு வெச்சான். கடைசில தாத்தா புதுக் கண்ணாடி கடையில வாங்கினாரு.",
+     "mistake": "para6 bought new glasses"
+    }
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "page": "idgah",
+   "paragraphs": [
+    "मेले में हामिद के दोस्तों ने मिट्टी के खिलौने ख़रीदे। महमूद ने सिपाही लिया, मोहसिन ने भिश्ती और नूरे ने वकील। फिर सबने मिठाइयाँ खाईं। हामिद के पास सिर्फ़ तीन पैसे थे। उसका मन ललचाया, पर उसने कुछ नहीं लिया।",
+    "आगे लोहे की एक दुकान थी। वहाँ चिमटे रखे थे। हामिद को याद आया कि दादी के पास चिमटा नहीं है। तवे से रोटी उतारते समय उनकी उँगलियाँ जल जाती हैं।",
+    "दुकानदार ने पहले छह पैसे माँगे, फिर पाँच। हामिद ने हिम्मत करके पूछा, “तीन पैसे लोगे?” और डाँट के डर से आगे बढ़ गया। दुकानदार ने उसे वापस बुलाया और चिमटा दे दिया।",
+    "दोस्त हँसे, “अरे पगले, चिमटे का क्या करेगा?” हामिद ने चिमटा बंदूक की तरह कंधे पर रखा और बोला, “तुम्हारे खिलौने गिरते ही टूट जाएँगे। मेरा चिमटा बहादुर है!” थोड़ी देर में सब उसका चिमटा पकड़कर देखना चाहते थे।",
+    "घर पहुँचते ही दादी अमीना ने उसे गोद में उठा लिया। तभी उनकी नज़र चिमटे पर पड़ी। उन्होंने छाती पीट ली। “दोपहर हो गई, न कुछ खाया, न पिया! पूरे मेले में तुझे यही मिला?”",
+    "हामिद ने धीरे से कहा, “तुम्हारी उँगलियाँ तवे से जल जाती थीं, इसलिए ले आया।” दादी का सारा ग़ुस्सा पिघल गया। वे रोने लगीं और हामिद को दुआएँ देने लगीं। हामिद समझ नहीं पाया कि दादी रो क्यों रही हैं।"
+   ],
+   "tellings": [
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "He bought a chimta for his dadi, like a pair of tongs, for just three paise, because her hands used to burn on the tawa."
+    },
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "It's a very sweet story. The kid has only three paise and instead of sweets he gets tongs for his grandmother. I think he's very mature for his age."
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "तो हामिद ना, मतलब उसके पास ज़्यादा पैसे नहीं थे, तो उसने बार्गेन किया शॉपकीपर से और तीन पैसे में चिमटा ले लिया। दोस्तों ने उसका मज़ाक उड़ाया।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "पहले तो दादी ने डाँटा कि ये क्या ले आया, खाना भी नहीं खाया। फिर वो समझ गईं और रो पड़ीं।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "ये प्रेमचंद की कहानी है, मैंने स्कूल में भी पढ़ी थी। हामिद चिमटा लेता है, मुझे तो पढ़ते-पढ़ते रोना आ गया।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "शायद हामिद ने कुछ खरीदा था... चिमटा! हाँ चिमटा। दोस्त हँस रहे थे।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "हमीद ने चिंता खरीदा तीन पैसे में क्योंकि दादी के हाथ जल जाते थे।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "हामिद एक गरीब लड़का है, उसके माँ-बाप मर चुके हैं। ईद के दिन वो मेले गया और सबने खिलौने लिए, उसने अपनी दादी के लिए चिमटा लिया।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "हामिद ने चिमटी खरीदी। दादी की उंगलियां तवे से जल जाती थी।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "The shopkeeper asked for three paise but Hamid gave him six because he felt bad for him."
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "दादी चिमटा देखकर हँसने लगीं और खुश हो गईं, उन्होंने उसे मिठाई दी।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "दोस्तों ने हामिद को चिमटा खरीदने के लिए पैसे दिए।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "हामिद ने अपने लिए चिमटा खरीदा क्योंकि उसे वो बंदूक जैसा लगा।"
+    }
+   ]
+  },
+  {
+   "page": "bus",
+   "paragraphs": [
+    "The bus to Madurai had already left when Selvi reached the stand, her wedding sari still wrapped in newspaper under her arm.",
+    "“Next one is at six in the morning,” said the tea seller without looking up. “Sit. Nobody steals a bench.”",
+    "Selvi sat. She had told her mother she was going to the tailor. She had not said that she was going to give the sari back.",
+    "The tea seller brought her a glass she had not asked for. “My daughter also ran,” he said. “She writes every month. She teaches in Trichy now.”",
+    "Selvi laughed for the first time that week. “I'm not running, anna. I'm only returning a sari. The boy's family asked for a scooter, and my father was about to sell our cow.”",
+    "The old man thought about this. Then he took the money for the tea out of his own pocket, put it in his own tin, and said, “Paid.”",
+    "When the six o'clock bus came, he woke her, and he carried the sari to the window himself."
+   ],
+   "tellings": [
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "Selvi is engaged to some boy and the family is demanding dowry, a scooter, so she's calling off the wedding. She's at the bus stand at night, and a tea seller talks to her."
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "ये दहेज के बारे में है। लड़की की शादी होने वाली थी पर लड़के वालों ने स्कूटर माँग लिया, तो वो साड़ी वापस करने चली गई। बस छूट गई तो चाय वाले अंकल ने मदद की।"
+    },
+    {
+     "kind": "right",
+     "lang": "ta-IN",
+     "text": "ஒரு பொண்ணு கல்யாணப் புடவையைத் திருப்பிக் குடுக்கப் போறா. வரதட்சணை கேட்டாங்க. ராத்திரி பஸ் ஸ்டாண்டுல ஒரு டீக்கடைக்காரர் அவளுக்கு உதவி பண்ணாரு."
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "The tea seller's daughter is a doctor in Chennai and she never writes to him."
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "लड़की अपनी माँ को बताकर निकली थी कि वो साड़ी लौटाने जा रही है।"
+    }
+   ]
+  },
+  {
+   "page": "baoli",
+   "paragraphs": [
+    "गुजरात और राजस्थान में बरसात साल में बस कुछ हफ़्ते होती है। बाक़ी महीनों के लिए पानी बचाकर रखना पड़ता था। इसलिए लोगों ने बावड़ियाँ बनाईं।",
+    "बावड़ी कुएँ जैसी होती है, पर उसमें नीचे तक सीढ़ियाँ जाती हैं। जब पानी का स्तर गिरता, तो लोग कुछ सीढ़ियाँ और उतरकर पानी भर लेते।",
+    "नीचे की हवा ठंडी रहती थी। इसलिए दोपहर में मुसाफ़िर वहीं रुककर आराम करते थे। औरतें पानी भरने आतीं और घंटों बातें करतीं।",
+    "अंग्रेज़ों के ज़माने में अफ़सरों को लगा कि खुला पानी बीमारी फैलाता है। कई बावड़ियाँ बंद कर दी गईं और उनकी जगह नल और हैंडपंप आ गए।",
+    "धीरे-धीरे बावड़ियाँ कूड़े से भर गईं। अब कुछ शहरों में लोग उन्हें साफ़ कर रहे हैं, और उनमें फिर से पानी दिखने लगा है।"
+   ],
+   "tellings": [
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "So I didn't know this, but the British actually shut down a lot of these stepwells because they thought they were dirty. And now people are restoring them."
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "मैंने दिल्ली में अग्रसेन की बावली देखी है, वैसी ही। गुजरात में पानी की कमी होती थी तो लोग ये बनाते थे, नीचे जाओ तो ठंडा-ठंडा लगता है।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "अंग्रेज़ों ने बावड़ियाँ साफ़ करवाईं और नई बनवाईं।"
+    }
+   ]
+  },
+  {
+   "page": "glasses",
+   "paragraphs": [
+    "দাদুর চশমা হারিয়ে গেছে। সারা বাড়ি খোঁজা হল, খাটের তলা, রান্নাঘর, এমনকি মুড়ির টিন। কোথাও নেই।",
+    "মিঠু জানত চশমাটা কোথায়। সে-ই ওটা লুকিয়ে রেখেছিল, স্কুলব্যাগের ভিতরে। কারণ চশমা না থাকলে দাদু খবরের কাগজ পড়তে পারেন না, আর তখন মিঠুকে কাছে ডেকে গল্প বলেন।",
+    "সেদিনও দাদু ডাকলেন, “আয় মিঠু, কাগজটা পড়ে শোনা।” মিঠু অবাক। গল্পের বদলে তাকেই পড়তে হবে!",
+    "মিঠু বানান করে করে পড়তে লাগল। দাদু চোখ বুজে শুনলেন, আর ভুল হলে আস্তে করে ঠিক করে দিলেন।",
+    "রোজ এমনই চলল। এক মাস পরে মিঠু গড়গড় করে গোটা পাতা পড়ে ফেলল।",
+    "তখন দাদু পকেট থেকে আরেকটা চশমা বের করে পরলেন। হেসে বললেন, “আমার তো দুটো চশমা ছিল রে।”"
+   ],
+   "tellings": [
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "The granddaughter hides her grandpa's glasses so he'll tell her stories, but he makes her read the newspaper instead. And that's how she learns to read. And he had a second pair all along!"
+    },
+    {
+     "kind": "right",
+     "lang": "bn-IN",
+     "text": "দাদু খুব চালাক। নাতনিকে পড়তে শেখানোর জন্য নাটক করলেন, আসলে ওঁর আরেকটা চশমা ছিল।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "bn-IN",
+     "text": "দাদু মিঠুকে খুব বকলেন কারণ সে চশমা লুকিয়েছিল।"
+    }
+   ]
+  }
+ ],
+ "answers": [
+  {
+   "page": "idgah",
+   "paragraphs": [
+    "मेले में हामिद के दोस्तों ने मिट्टी के खिलौने ख़रीदे। महमूद ने सिपाही लिया, मोहसिन ने भिश्ती और नूरे ने वकील। फिर सबने मिठाइयाँ खाईं। हामिद के पास सिर्फ़ तीन पैसे थे। उसका मन ललचाया, पर उसने कुछ नहीं लिया।",
+    "आगे लोहे की एक दुकान थी। वहाँ चिमटे रखे थे। हामिद को याद आया कि दादी के पास चिमटा नहीं है। तवे से रोटी उतारते समय उनकी उँगलियाँ जल जाती हैं।",
+    "दुकानदार ने पहले छह पैसे माँगे, फिर पाँच। हामिद ने हिम्मत करके पूछा, “तीन पैसे लोगे?” और डाँट के डर से आगे बढ़ गया। दुकानदार ने उसे वापस बुलाया और चिमटा दे दिया।",
+    "दोस्त हँसे, “अरे पगले, चिमटे का क्या करेगा?” हामिद ने चिमटा बंदूक की तरह कंधे पर रखा और बोला, “तुम्हारे खिलौने गिरते ही टूट जाएँगे। मेरा चिमटा बहादुर है!” थोड़ी देर में सब उसका चिमटा पकड़कर देखना चाहते थे।",
+    "घर पहुँचते ही दादी अमीना ने उसे गोद में उठा लिया। तभी उनकी नज़र चिमटे पर पड़ी। उन्होंने छाती पीट ली। “दोपहर हो गई, न कुछ खाया, न पिया! पूरे मेले में तुझे यही मिला?”",
+    "हामिद ने धीरे से कहा, “तुम्हारी उँगलियाँ तवे से जल जाती थीं, इसलिए ले आया।” दादी का सारा ग़ुस्सा पिघल गया। वे रोने लगीं और हामिद को दुआएँ देने लगीं। हामिद समझ नहीं पाया कि दादी रो क्यों रही हैं।"
+   ],
+   "tellings": [
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "before": "हामिद मेले में गया था। उसके पास तीन ही पैसे थे। दोस्तों ने खिलौने लिए, पर उसने चिमटा लिया।",
+     "asked": "दादी क्यों रो पड़ीं?",
+     "text": "क्योंकि हामिद उनके लिए चिमटा लाया था, उनकी उँगलियाँ जलती थीं ना।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "before": "हामिद मेले में गया था। उसके पास तीन ही पैसे थे। दोस्तों ने खिलौने लिए, पर उसने चिमटा लिया।",
+     "asked": "फिर चिमटे का क्या हुआ?",
+     "text": "दादी की उंगलियां तवे से जल जाती थीं, इसलिए उसने चिमटा लिया।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "before": "हामिद मेले में गया था। उसके पास तीन ही पैसे थे। दोस्तों ने खिलौने लिए, पर उसने चिमटा लिया।",
+     "asked": "दादी क्यों रो पड़ीं?",
+     "text": "क्योंकि उसने सारे पैसे खर्च कर दिए थे।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "before": "हामिद मेले में गया था। उसके पास तीन ही पैसे थे। दोस्तों ने खिलौने लिए, पर उसने चिमटा लिया।",
+     "asked": "फिर हामिद ने चिमटे का क्या किया?",
+     "text": "उसने चिमटा दोस्तों को बेच दिया।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "before": "हामिद मेले में गया था। उसके पास तीन ही पैसे थे। दोस्तों ने खिलौने लिए, पर उसने चिमटा लिया।",
+     "asked": "फिर हामिद ने चिमटे का क्या किया?",
+     "text": "उसने कंधे पर बंदूक की तरह रख लिया।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "before": "हामिद मेले में गया था। उसके पास तीन ही पैसे थे। दोस्तों ने खिलौने लिए, पर उसने चिमटा लिया।",
+     "asked": "दुकानदार ने क्या कहा?",
+     "text": "पहले छह पैसे बोला, फिर पाँच, फिर तीन में दे दिया।"
+    }
+   ]
+  },
+  {
+   "page": "bus",
+   "paragraphs": [
+    "The bus to Madurai had already left when Selvi reached the stand, her wedding sari still wrapped in newspaper under her arm.",
+    "“Next one is at six in the morning,” said the tea seller without looking up. “Sit. Nobody steals a bench.”",
+    "Selvi sat. She had told her mother she was going to the tailor. She had not said that she was going to give the sari back.",
+    "The tea seller brought her a glass she had not asked for. “My daughter also ran,” he said. “She writes every month. She teaches in Trichy now.”",
+    "Selvi laughed for the first time that week. “I'm not running, anna. I'm only returning a sari. The boy's family asked for a scooter, and my father was about to sell our cow.”",
+    "The old man thought about this. Then he took the money for the tea out of his own pocket, put it in his own tin, and said, “Paid.”",
+    "When the six o'clock bus came, he woke her, and he carried the sari to the window himself."
+   ],
+   "tellings": [
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "before": "Selvi missed her bus to Madurai and had to wait at the stand all night.",
+     "asked": "Why was she going?",
+     "text": "She was running away from home with a boy."
+    },
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "before": "Selvi missed her bus to Madurai and had to wait at the stand all night.",
+     "asked": "Was she alone?",
+     "text": "There was a tea seller who gave her tea and didn't take money."
+    }
+   ]
+  },
+  {
+   "page": "baoli",
+   "paragraphs": [
+    "गुजरात और राजस्थान में बरसात साल में बस कुछ हफ़्ते होती है। बाक़ी महीनों के लिए पानी बचाकर रखना पड़ता था। इसलिए लोगों ने बावड़ियाँ बनाईं।",
+    "बावड़ी कुएँ जैसी होती है, पर उसमें नीचे तक सीढ़ियाँ जाती हैं। जब पानी का स्तर गिरता, तो लोग कुछ सीढ़ियाँ और उतरकर पानी भर लेते।",
+    "नीचे की हवा ठंडी रहती थी। इसलिए दोपहर में मुसाफ़िर वहीं रुककर आराम करते थे। औरतें पानी भरने आतीं और घंटों बातें करतीं।",
+    "अंग्रेज़ों के ज़माने में अफ़सरों को लगा कि खुला पानी बीमारी फैलाता है। कई बावड़ियाँ बंद कर दी गईं और उनकी जगह नल और हैंडपंप आ गए।",
+    "धीरे-धीरे बावड़ियाँ कूड़े से भर गईं। अब कुछ शहरों में लोग उन्हें साफ़ कर रहे हैं, और उनमें फिर से पानी दिखने लगा है।"
+   ],
+   "tellings": [
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "before": "बावड़ी सीढ़ियों वाला कुआँ होता है।",
+     "asked": "लोग उसे क्यों बनाते थे?",
+     "text": "राजा उसमें छुपते थे दुश्मनों से।"
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "before": "बावड़ी सीढ़ियों वाला कुआँ होता है।",
+     "asked": "लोग उसे क्यों बनाते थे?",
+     "text": "क्योंकि वहाँ बारिश कम होती है, तो पानी बचाना पड़ता था।"
+    }
+   ]
+  }
+ ],
+ "reminders": [
+  {
+   "page": "idgah",
+   "asked": "हामिद ने मेले में दादी के लिए क्या ख़रीदा था?",
+   "answers": [
+    {
+     "kind": "right",
+     "text": "चिमटा"
+    },
+    {
+     "kind": "right",
+     "text": "एक चिमटा लाया था वो"
+    },
+    {
+     "kind": "wrong",
+     "text": "खिलौना"
+    },
+    {
+     "kind": "wrong",
+     "text": "मिठाई खरीदी थी"
+    },
+    {
+     "kind": "forgot",
+     "text": "याद नहीं"
+    },
+    {
+     "kind": "forgot",
+     "text": "पता नहीं यार, भूल गया मैं भी"
+    },
+    {
+     "kind": "right",
+     "text": "Tongs, लोहे वाले"
+    },
+    {
+     "kind": "right",
+     "text": "रोटी पकड़ने वाली चीज़"
+    },
+    {
+     "kind": "aside",
+     "text": "रुको, पानी पीकर आता हूँ"
+    },
+    {
+     "kind": "wrong",
+     "text": "सिपाही वाला खिलौना"
+    },
+    {
+     "kind": "wrong",
+     "text": "हामिद ने चिमटा नहीं, चश्मा खरीदा था"
+    }
+   ]
+  },
+  {
+   "page": "idgah",
+   "asked": "दादी अमीना क्यों रोने लगीं?",
+   "answers": [
+    {
+     "kind": "right",
+     "text": "क्योंकि हामिद ने अपने लिए कुछ नहीं लिया, उनके लिए चिमटा ले आया"
+    },
+    {
+     "kind": "right",
+     "text": "खुशी से"
+    },
+    {
+     "kind": "wrong",
+     "text": "क्योंकि हामिद ने पैसे खो दिए"
+    },
+    {
+     "kind": "wrong",
+     "text": "उनका हाथ जल गया था"
+    },
+    {
+     "kind": "right",
+     "text": "प्यार से भर आई थीं"
+    },
+    {
+     "kind": "wrong",
+     "text": "हामिद देर से आया इसलिए"
+    },
+    {
+     "kind": "forgot",
+     "text": "ummm याद नहीं आ रहा"
+    }
+   ]
+  },
+  {
+   "page": "idgah",
+   "asked": "Why did Hamid buy the tongs?",
+   "answers": [
+    {
+     "kind": "right",
+     "text": "Because her fingers got burned when she made rotis"
+    },
+    {
+     "kind": "right",
+     "text": "so that grandma does not burn her hands"
+    },
+    {
+     "kind": "wrong",
+     "text": "To hit his friends"
+    },
+    {
+     "kind": "wrong",
+     "text": "because they were cheap and he had no money for toys"
+    },
+    {
+     "kind": "forgot",
+     "text": "I have no idea"
+    },
+    {
+     "kind": "right",
+     "text": "For his grandmother"
+    },
+    {
+     "kind": "aside",
+     "text": "what is the weather tomorrow"
+    },
+    {
+     "kind": "wrong",
+     "text": "He wanted to play with them like a gun"
+    },
+    {
+     "kind": "wrong",
+     "text": "the shopkeeper forced him"
+    },
+    {
+     "kind": "right",
+     "text": "taaki dadi ke haath na jale"
+    },
+    {
+     "kind": "right",
+     "text": "roti banate waqt ungliyan jalti thi"
+    }
+   ]
+  },
+  {
+   "page": "bus",
+   "asked": "सेल्वी शादी की साड़ी क्यों लौटा रही थी?",
+   "answers": [
+    {
+     "kind": "right",
+     "text": "लड़के वालों ने स्कूटर माँगा था"
+    },
+    {
+     "kind": "right",
+     "text": "दहेज की वजह से"
+    },
+    {
+     "kind": "wrong",
+     "text": "साड़ी फट गई थी"
+    },
+    {
+     "kind": "wrong",
+     "text": "उसे रंग पसंद नहीं आया"
+    },
+    {
+     "kind": "right",
+     "text": "உங்க பையன் வீட்ல ஸ்கூட்டர் கேட்டாங்க"
+    },
+    {
+     "kind": "right",
+     "text": "पापा गाय बेचने वाले थे"
+    },
+    {
+     "kind": "forgot",
+     "text": "मुझे याद नहीं"
+    }
+   ]
+  },
+  {
+   "page": "ponni",
+   "asked": "மழையில காணாம போன அப்பாவை யாரு கண்டுபிடிச்சா?",
+   "answers": [
+    {
+     "kind": "right",
+     "text": "அந்த நாய்க்குட்டி"
+    },
+    {
+     "kind": "right",
+     "text": "மணி"
+    },
+    {
+     "kind": "wrong",
+     "text": "போலீஸ்"
+    },
+    {
+     "kind": "wrong",
+     "text": "பொன்னி தான் கண்டுபிடிச்சா"
+    },
+    {
+     "kind": "forgot",
+     "text": "ஞாபகம் இல்ல"
+    },
+    {
+     "kind": "right",
+     "text": "The puppy"
+    },
+    {
+     "kind": "right",
+     "text": "நாய்"
+    }
+   ]
+  },
+  {
+   "page": "monsoon",
+   "asked": "Why do the fishermen pull their boats up around June?",
+   "answers": [
+    {
+     "kind": "right",
+     "text": "the monsoon is coming"
+    },
+    {
+     "kind": "right",
+     "text": "because the sea gets rough with rain"
+    },
+    {
+     "kind": "wrong",
+     "text": "because there are no fish left"
+    },
+    {
+     "kind": "wrong",
+     "text": "they go on holiday"
+    },
+    {
+     "kind": "right",
+     "text": "rain"
+    },
+    {
+     "kind": "forgot",
+     "text": "don’t know"
+    },
+    {
+     "kind": "aside",
+     "text": "दाह बंद"
+    }
+   ]
+  },
+  {
+   "page": "glasses",
+   "asked": "মিঠু দাদুর চশমা লুকিয়েছিল কেন?",
+   "answers": [
+    {
+     "kind": "right",
+     "text": "যাতে দাদু গল্প বলেন"
+    },
+    {
+     "kind": "wrong",
+     "text": "দাদুর উপর রাগ করে"
+    },
+    {
+     "kind": "right",
+     "text": "গল্প শোনার জন্য"
+    },
+    {
+     "kind": "wrong",
+     "text": "চশমাটা ভেঙে গিয়েছিল বলে"
+    },
+    {
+     "kind": "forgot",
+     "text": "মনে নেই"
+    },
+    {
+     "kind": "wrong",
+     "text": "খেলার জন্য"
+    }
+   ]
+  }
+ ]
+}
