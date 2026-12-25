@@ -1,4 +1,4 @@
-// Tells Bittu the stories in tests/tellings.json and prints how often he
+// Tells Aryan the stories in tests/tellings.json and prints how often he
 // doubts a right telling or misses a wrong one. It calls Sarvam for real.
 //
 //   npm run tellings            24 tellings, the way people talk
@@ -49,7 +49,7 @@ async function tryTellings() {
   await runAll(jobs, async ({ page, paragraphs, lang, kind, text, before, asked = '' }) => {
     const turns = [{ asked, said: text }];
     if (before) turns.unshift({ asked: '', said: before });
-    const { look } = await listen({ paragraphs, turns, lang });
+    const { look } = await listen({ paragraphs, turns, spoken: lang });
 
     const confused = look?.why === 'mixed_up';
     score[kind][0] += confused ? 1 : 0;

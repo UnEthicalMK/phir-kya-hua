@@ -1,7 +1,7 @@
 {
   "name": "phir-kya-hua",
-  "version": "0.2.0",
-  "description": "Read a page, close the book, and tell the story to Bittu, who always asks: phir kya hua?",
+  "version": "0.4.0",
+  "description": "Read a page, close the book, and tell the story to Aryan, who always asks: phir kya hua?",
   "type": "module",
   "private": true,
   "engines": { "node": ">=20.12" },

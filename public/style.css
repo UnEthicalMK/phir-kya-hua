@@ -8,9 +8,9 @@
   --turmeric: #e8a628;
   --lamp: #ffe2a0;
 
-  /* How far down the screen the quilt or the book starts, and how big Bittu is. */
+  /* How far down the screen the quilt or the book starts, and how big Aryan is. */
   --edge: 47dvh;
-  --bittu: min(74vw, 340px, 40dvh);
+  --child: min(74vw, 340px, 40dvh);
 
   --spoken: 'Baloo 2', 'Baloo Da 2', 'Baloo Thambi 2', 'Baloo Tammudu 2', 'Baloo Tamma 2', 'Baloo Chettan 2',
     'Baloo Bhai 2', 'Baloo Paaji 2', 'Baloo Bhaina 2', system-ui, sans-serif;
@@ -18,8 +18,8 @@
 }
 
 [data-scene='talk'] { --edge: 53dvh; }
-[data-scene='end'] { --edge: 48dvh; }
-:is([data-scene='read'], [data-scene='look']) { --edge: 24dvh; --bittu: min(42vw, 220px, 25dvh); }
+:is([data-scene='sew'], [data-scene='end']) { --edge: 48dvh; }
+:is([data-scene='read'], [data-scene='look']) { --edge: 24dvh; --child: min(42vw, 220px, 25dvh); }
 
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
@@ -117,18 +117,19 @@ h1 { font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
   font-size: 15px;
 }
 
-:is([data-scene='read'], [data-scene='look']) h1, [data-scene='look'] .leave { visibility: hidden; }
+:is([data-scene='read'], [data-scene='look']) h1, h1.covered { visibility: hidden; }
+[data-scene='look'] .leave { display: none; }
 
 .leave { width: 40px; height: 40px; margin-right: -6px; padding: 11px; }
 .leave svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
 
-/* Bittu sits behind the edge, and his hands hold it from the front. */
+/* Aryan sits behind the edge, and his hands hold it from the front. */
 
 .behind, .hands {
   position: fixed;
   left: 50%;
-  top: calc(var(--edge) - var(--bittu) * 262 / 360);
-  width: var(--bittu);
+  top: calc(var(--edge) - var(--child) * 262 / 360);
+  width: var(--child);
   transform: translateX(-50%);
   transition: top 0.55s cubic-bezier(0.3, 1.2, 0.5, 1), left 0.55s, width 0.55s;
 }
@@ -138,13 +139,13 @@ h1 { font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
 .behind svg, .hands svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 /* With the book open he moves to the left, to leave room for what he says. */
-:is([data-scene='read'], [data-scene='look']) :is(.behind, .hands) { left: max(calc(var(--bittu) / 2), 50vw - 250px); }
+:is([data-scene='read'], [data-scene='look']) :is(.behind, .hands) { left: max(calc(var(--child) / 2), 50vw - 250px); }
 
 .bubble {
   position: fixed;
   z-index: 5;
   left: 50%;
-  bottom: calc(100dvh - var(--edge) + var(--bittu) * 0.64);
+  bottom: calc(100dvh - var(--edge) + var(--child) * 0.64);
   width: max-content;
   max-width: min(88vw, 460px);
   padding: 12px 22px 11px;
@@ -169,7 +170,7 @@ h1 { font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
 .says { font-size: clamp(23px, 6.4vw, 30px); font-weight: 700; line-height: 1.25; text-wrap: balance; }
 .means { font-size: 15.5px; line-height: 1.3; opacity: 0.72; text-wrap: balance; }
 .means:empty { display: none; }
-.bubble.big .says { font-size: clamp(34px, 10vw, 46px); }
+.bubble.big .says { font-size: clamp(34px, 10vw, 46px); white-space: nowrap; }
 .bubble.long .says { font-size: clamp(18px, 5.2vw, 24px); }
 .bubble.trouble .says { font-size: 18px; font-weight: 500; }
 
@@ -178,8 +179,8 @@ h1 { font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
 
 :is([data-scene='read'], [data-scene='look']) .bubble {
   bottom: calc(100dvh - var(--edge) + 14px);
-  left: calc(max(calc(var(--bittu) / 2), 50vw - 250px) + var(--bittu) * 0.5);
-  max-width: min(calc(100vw - var(--bittu) - 14px), 420px);
+  left: calc(max(calc(var(--child) / 2), 50vw - 250px) + var(--child) * 0.5);
+  max-width: min(calc(100vw - var(--child) - 14px), 420px);
   padding: 8px 16px 7px;
   border-radius: 20px;
   text-align: left;
@@ -209,6 +210,33 @@ h1 { font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
 
 .quilt { position: absolute; inset: 0 0 -60px; }
 .quilt svg { display: block; width: 100%; height: 100%; }
+.quilt text { font-family: var(--spoken); font-weight: 700; }
+
+/* When he falls asleep, tonight's page is sewn into his quilt. */
+.fresh { animation: land 0.8s cubic-bezier(0.3, 0.9, 0.5, 1) backwards; }
+.stitch { animation: stitch 0.1s calc(0.8s + var(--nth) * 0.08s) backwards; }
+.needle { opacity: 0; animation: needle 1.92s 0.8s linear; }
+#sewn { position: absolute; left: 50%; bottom: 9%; width: max-content; max-width: calc(100% - 28px); transform: translateX(-50%); animation: appear 0.5s 0.9s backwards; }
+#end { animation: rise 0.45s cubic-bezier(0.3, 1.2, 0.5, 1); }
+
+@keyframes land {
+  from { opacity: 0; transform: translate(calc(var(--x) + 50px), calc(var(--y) + 50px)) rotate(-12deg) scale(1.7) translate(-50px, -50px); }
+  35% { opacity: 1; }
+  to { transform: translate(50px, 50px) rotate(0deg) scale(1) translate(-50px, -50px); }
+}
+@keyframes stitch { from { opacity: 0; } }
+@keyframes needle {
+  0% { opacity: 1; transform: translate(50px, 50px) rotate(0deg) translate(-45px, -45px); }
+  25% { transform: translate(50px, 50px) rotate(0deg) translate(45px, -45px); }
+  25.01% { transform: translate(50px, 50px) rotate(90deg) translate(-45px, -45px); }
+  50% { transform: translate(50px, 50px) rotate(90deg) translate(45px, -45px); }
+  50.01% { transform: translate(50px, 50px) rotate(180deg) translate(-45px, -45px); }
+  75% { transform: translate(50px, 50px) rotate(180deg) translate(45px, -45px); }
+  75.01% { transform: translate(50px, 50px) rotate(270deg) translate(-45px, -45px); }
+  100% { opacity: 1; transform: translate(50px, 50px) rotate(270deg) translate(45px, -45px); }
+}
+@keyframes appear { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 40px); } }
 
 .card {
   position: absolute;
@@ -230,7 +258,24 @@ h1 { font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
 
 .card > p + p { margin-top: 4px; }
 .pitch { font-size: 20px; line-height: 1.3; }
-.small { font-size: 14.5px; opacity: 0.75; }
+
+/* The language he talks in, as the end of a sentence */
+.talks { margin-top: 10px; text-wrap: wrap; }
+.talks select {
+  field-sizing: content;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 2px 32px 2px 13px;
+  border: 0;
+  border-radius: 12px;
+  appearance: none;
+  background: var(--cloth) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%232a2023' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 12px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .kept {
   display: -webkit-box;
   margin-top: 8px !important;
@@ -266,6 +311,7 @@ h1 { font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
 .patch.main { grid-column: 1 / -1; min-height: 56px; background: var(--turmeric); }
 .due .choices .main { min-height: 48px; background: var(--cloth); }
 #again .patch { width: 100%; margin-top: 12px; }
+.patch small { display: block; font-size: 14px; font-weight: 500; line-height: 1.2; }
 .patch svg { width: 27px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
 .patch:hover { filter: brightness(1.05); }
 .patch:active { transform: translateY(2px); }
@@ -377,17 +423,20 @@ h1 { font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
 
 /* A phone of 360 by 800 has about 660 left once the browser has taken its share. */
 @media (max-height: 800px) {
-  :root { --bittu: min(74vw, 340px, 36dvh); }
+  :root { --child: min(74vw, 340px, 36dvh); }
   [data-scene='home'] { --edge: 42dvh; }
   [data-scene='talk'] { --edge: 48dvh; }
-  [data-scene='end'] { --edge: 45dvh; }
+  :is([data-scene='sew'], [data-scene='end']) { --edge: 45dvh; }
   .talk { top: 54px; gap: 8px; }
   .heard { max-height: 3.9em; font-size: 14.5px; }
 }
 
 @media (max-height: 740px) {
-  [data-scene='home'] { --edge: 36dvh; --bittu: 32dvh; }
+  [data-scene='home'] { --edge: 36dvh; --child: 32dvh; }
+  :is([data-scene='sew'], [data-scene='end']) { --edge: 40dvh; --child: 32dvh; }
+  :is([data-scene='read'], [data-scene='look']) { --edge: 27dvh; }
   h1 { visibility: hidden; }
+  .means { font-size: 14px; }
   .pitch { font-size: 18px; }
   .card { top: 46px; max-height: calc(100% - 54px); padding-block: 13px 11px; font-size: 16px; }
   .choices { margin-block: 9px 7px; }

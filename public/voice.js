@@ -1,4 +1,4 @@
-// Plays Bittu's voice and reports how loud he is, so that his mouth can move.
+// Plays Aryan's voice and reports how loud he is, so that his mouth can move.
 
 // Playing the sound faster and letting the pitch rise with it is what turns the
 // recorded voice into a child's.

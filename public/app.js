@@ -1,14 +1,18 @@
-// One night with Bittu: read a page, close it, tell him the story, and look
-// again at the one bit that got mixed up. The next evening he has forgotten
-// that bit, and you remind him.
+// One night with Aryan: read a page, close it, tell him the story, and look
+// again at the one bit that got mixed up. When he falls asleep, the page becomes
+// a patch in his quilt. The next evening he has forgotten that bit, and you
+// remind him.
 
-import { drawBittu } from './bittu.js';
+import { drawChild } from './child.js';
+import { LANGUAGES, OWN_NAMES } from './languages.js';
 import { LINES } from './lines.js';
 import { dueToday, keep, settle } from './memory.js';
 import { IDGAH } from './pages.js';
+import { allPatches, sewOn } from './patches.js';
 import { layOutPhoto, shrink } from './photo.js';
-import { drawQuilt } from './quilt.js';
+import { drawQuilt, showPatches } from './quilt.js';
 import { LONGEST, Recorder } from './recorder.js';
+import { recall, remember } from './store.js';
 import { Voice } from './voice.js';
 
 /** After this many turns he falls asleep, however much is left. */
@@ -19,21 +23,23 @@ const TURNS = 5;
 const SHORT = { seconds: 4, words: 4 };
 
 const TROUBLE = {
-  no_mic: 'Bittu can’t hear you. Allow the microphone for this page, or type to him.',
-  no_answer: 'The line to Bittu broke. Check your internet, then tell him again.',
+  no_mic: 'Aryan can’t hear you. Allow the microphone for this page, or type to him.',
+  no_answer: 'The line to Aryan broke. Check your internet, then tell him again.',
   no_photo: 'That photo did not open. Try another one.',
-  no_sound: 'Bittu could not hear that. Please tell him again.',
+  no_sound: 'Aryan could not hear that. Please tell him again.',
   no_page: 'That page is too long for one night. Take a photo of one or two pages.',
-  too_many: 'Bittu needs a rest. Come back in an hour.',
-  no_credit: 'Bittu has used up his Sarvam credit for now.',
-  no_key: 'Bittu’s Sarvam key is missing or no longer works.',
+  too_many: 'Aryan needs a rest. Come back in an hour.',
+  no_credit: 'Aryan has used up his Sarvam credit for now.',
+  no_key: 'Aryan’s Sarvam key is missing or no longer works.',
 };
 
 const $ = (id) => document.getElementById(id);
-const bittu = drawBittu($('behind'), $('hands'));
-const voice = new Voice((loudness) => bittu.mouth(loudness));
+const child = drawChild($('behind'), $('hands'));
+const voice = new Voice((loudness) => child.mouth(loudness));
 const recorder = new Recorder();
+recorder.plain = Boolean(recall('plain'));
 drawQuilt($('quilt'));
+showPatches($('quilt'), allPatches());
 $('sky').insertAdjacentHTML(
   'beforeend',
   Array.from({ length: 46 }, () => {
@@ -55,31 +61,17 @@ function newStep() {
   return step;
 }
 
-// Some browsers refuse to keep anything between visits. He manages without.
-function recall(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-function remember(key, value) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // Nothing to do.
-  }
-}
-
 /* What the screen shows */
 
 function scene(name) {
   document.body.dataset.scene = name;
   $('home').hidden = name !== 'home';
   $('talk').hidden = name !== 'talk';
+  $('sewn').hidden = name !== 'sew';
   $('end').hidden = name !== 'end';
   $('book').hidden = name !== 'read' && name !== 'look';
-  $('leave').hidden = name === 'home' || name === 'end';
+  $('leave').hidden = ['home', 'sew', 'end'].includes(name);
+  fit();
 }
 
 function bubble(says, means = '', lang = 'en-IN') {
@@ -87,7 +79,26 @@ function bubble(says, means = '', lang = 'en-IN') {
   $('says').textContent = says;
   $('says').lang = lang.slice(0, 2);
   $('means').textContent = means;
+  fit();
 }
+
+/** On a small screen, a line that would not fit above him gets smaller letters. */
+function fit() {
+  const says = $('says');
+  says.style.fontSize = '';
+  const crowded = () => $('bubble').getBoundingClientRect().top < 6 || covers($('leave')) || says.scrollWidth > says.clientWidth;
+  for (let size = parseFloat(getComputedStyle(says).fontSize); size > 11 && crowded(); size -= 1) {
+    says.style.fontSize = `${size - 1}px`;
+  }
+  $('title').classList.toggle('covered', covers($('title')));
+}
+function covers(element) {
+  const bubble = $('bubble').getBoundingClientRect();
+  const { left, right, bottom } = element.getBoundingClientRect();
+  return bubble.top < bottom - 10 && bubble.right > left && bubble.left < right;
+}
+addEventListener('resize', fit);
+document.fonts.addEventListener('loadingdone', fit);
 
 function talkState(state, hint) {
   const waiting = state === 'waiting';
@@ -114,7 +125,7 @@ function talkBy(way) {
 }
 
 function explain(trouble) {
-  bittu.mood('waiting');
+  child.mood('waiting');
   bubble(TROUBLE[trouble] ?? TROUBLE.no_answer);
   $('bubble').classList.add('trouble');
 }
@@ -127,7 +138,16 @@ $('stitches').innerHTML = Array.from(
 const stitches = [...$('stitches').children];
 const sew = (seconds) => stitches.forEach((stitch, i) => stitch.classList.toggle('sewn', i < seconds));
 
-/* What Bittu says */
+/* The language he talks in */
+
+const option = (lang) => {
+  const [own, name] = [OWN_NAMES[lang], LANGUAGES[lang]];
+  return `<option value="${lang}">${own === name ? name : `${own} (${name})`}</option>`;
+};
+$('lang').insertAdjacentHTML('beforeend', Object.keys(LANGUAGES).map(option).join(''));
+$('lang').value = recall('picked') ?? '';
+
+/* What Aryan says */
 
 /** One of his fixed lines. */
 function fixed(name, lang = night.lang) {
@@ -146,7 +166,7 @@ const prepare = (...lines) => lines.forEach((line) => voice.load(line.voice).cat
 /** Shows a line and says it. Returns false if the reader has moved on meanwhile. */
 async function say(line, mood) {
   const mine = step;
-  bittu.mood(mood);
+  child.mood(mood);
   bubble(line.says, line.means, line.lang);
   try {
     await voice.play(line.voice);
@@ -159,16 +179,17 @@ async function say(line, mood) {
 
 /* Starting a night */
 
-/** The language you spoke last time, or else the first Indian language of your browser. */
+/** The language you picked for him. Otherwise the one you spoke last time, or the first Indian one of your browser. */
 function favouriteLang() {
-  const last = recall('lang');
-  if (last in LINES.hello) return last;
-  const wanted = navigator.languages.map((lang) => `${lang.slice(0, 2)}-IN`);
-  return wanted.find((lang) => lang in LINES.hello && lang !== 'en-IN') ?? 'hi-IN';
+  const known = (lang) => lang in LANGUAGES;
+  const last = $('lang').value || recall('lang');
+  if (known(last)) return last;
+  const wanted = navigator.languages.map((lang) => `${lang.split('-')[0]}-IN`);
+  return wanted.find((lang) => known(lang) && lang !== 'en-IN') ?? 'hi-IN';
 }
 
 /** `reminding` is the bit he has forgotten since another night, if that is what this is about. */
-function newNight(page, lang, { spoken = null, question = null, reminding = null } = {}) {
+function newNight(page, lang, { spoken = $('lang').value || null, question = null, reminding = null } = {}) {
   // `told` takes turns: what he asked, what you said, what he asked, ...
   night = { page, lang, spoken, question, reminding, told: [], turns: 0, lookBack: null, lookingBack: false };
   $('heard').hidden = true;
@@ -182,9 +203,9 @@ function startNight(page, lang) {
 
 function openSample(lang) {
   newStep();
-  startNight(Promise.resolve(IDGAH[lang]), lang);
+  startNight(Promise.resolve(IDGAH[lang]), $('lang').value || lang);
   openBook(IDGAH[lang]);
-  say(fixed('read_first'), 'happy').then((still) => still && bittu.mood('waiting'));
+  say(fixed('read_first'), 'happy').then((still) => still && child.mood('waiting'));
 }
 
 async function openPhoto(file) {
@@ -258,7 +279,7 @@ function closeBook() {
     ask(night.lookBack.line);
   } else {
     talkState('waiting', 'Tap and tell him the story');
-    say(fixed('hello'), 'happy').then((still) => still && bittu.mood('waiting'));
+    say(fixed('hello'), 'happy').then((still) => still && child.mood('waiting'));
   }
   $(typing() ? 'words' : 'button').focus({ preventScroll: true });
 }
@@ -274,7 +295,7 @@ function ask(line) {
 async function startRecording() {
   const mine = newStep();
   sew(0);
-  bittu.mood('listening');
+  child.mood('listening');
   // The browser may be asking for the microphone now. A second tap must not start twice.
   $('button').disabled = true;
   try {
@@ -318,7 +339,7 @@ async function finishTelling() {
 /** He takes in what you said or typed, thinks about it, and reacts. */
 async function takeIn(telling) {
   const mine = newStep();
-  talkState('busy', 'Bittu is thinking');
+  talkState('busy', 'Aryan is thinking');
   const answer = tell(telling);
 
   // He hums while Sarvam works, and his next line is fetched meanwhile.
@@ -346,11 +367,24 @@ async function tell({ sound, seconds, typed }) {
   form.append('asked', question?.says ?? '');
   const short = typed ? typed.split(/\s+/).length < SHORT.words : seconds < SHORT.seconds;
   if (short && spoken) form.append('spoken', spoken);
-  if (reminding) return post('/api/remind', form);
+  form.append('chosen', $('lang').value);
+  if (reminding) return hearing('/api/remind', form);
 
   form.append('earlier', JSON.stringify(told));
   if (lookBack) form.append('lookedBack', 'yes');
-  return post('/api/tell', form);
+  return hearing('/api/tell', form);
+}
+
+/**
+ * If Sarvam cannot read what this browser records, he has not heard it and asks
+ * you to say it again. From then on he gets the plain sound.
+ */
+async function hearing(address, form) {
+  const answer = await post(address, form);
+  if (answer.trouble !== 'odd_sound') return answer;
+  recorder.plain = true;
+  remember('plain', true);
+  return { heard: '' };
 }
 
 function pageForm({ paragraphs, names }) {
@@ -430,7 +464,7 @@ async function readFirst() {
 
 /** Opens the page at one paragraph, because it got mixed up or was forgotten. */
 async function lookAgain({ why, para, line, about }) {
-  talkState('busy', 'Bittu is confused');
+  talkState('busy', 'Aryan is confused');
   // If you mixed something up, `line` is his confused question. Otherwise he still waits for the last answer.
   const question = line ?? night.question;
   const please = fixed(why === 'forgot' ? 'dont_remember' : 'look_again');
@@ -449,21 +483,30 @@ async function lookAgain({ why, para, line, about }) {
 
 async function goToSleep() {
   const tonight = night;
-  const { page, lookBack } = night;
+  const { page: coming, lookBack, told } = night;
+  const page = await coming;
   night.forgotten = forgetByTomorrow(night);
-  night.forgotten.then((bit) => {
-    if (bit || night !== tonight) return;
-    $('later').textContent = '';
-    $('skip').hidden = true;
-  });
+  const lastWords = say(fixed('sleepy'), 'sleepy').then((still) => still && child.mood('asleep'));
+
+  if (told.length) {
+    const patches = sewOn(page);
+    $('sewn').textContent =
+      patches.length > 1 ? `Your page is patch ${patches.length} in his quilt` : 'Your page is now a patch in his quilt';
+    scene('sew');
+    await Promise.all([showPatches($('quilt'), patches, true), lastWords]);
+    if (night !== tonight) return;
+  }
   endCard({
     recap: lookBack ? 'One bit sent you back to the page:' : 'He fell asleep listening to your story.',
-    kept: lookBack && (await page).paragraphs[lookBack.para],
+    kept: lookBack && page.paragraphs[lookBack.para],
     later: 'By tomorrow he will have forgotten a bit of it.',
     more: 'Read another page',
     skip: true,
   });
-  if (await say(fixed('sleepy'), 'sleepy')) bittu.mood('asleep');
+
+  if ((await tonight.forgotten) || night !== tonight) return;
+  $('later').textContent = '';
+  $('skip').hidden = true;
 }
 
 function endCard({ recap, kept, later, more, skip = false }) {
@@ -476,23 +519,28 @@ function endCard({ recap, kept, later, more, skip = false }) {
   $('skip').hidden = !skip;
 }
 
+/** On the first screen he asks the question he is known for, or he has forgotten something. */
+function greet() {
+  const bit = dueToday();
+  const line = bit ? fixed('forgot_bit', $('lang').value || bit.line.lang) : fixed('ask_next', favouriteLang());
+  child.mood(bit ? 'confused' : 'waiting');
+  bubble(line.says, line.means, line.lang);
+  $('bubble').classList.toggle('big', !bit);
+  fit();
+  return line;
+}
+
 function goHome() {
   night = null;
   scene('home');
   const bit = dueToday();
   $('home').classList.toggle('due', Boolean(bit));
+  const { length } = allPatches();
+  if (length) $('note').textContent = `${length} ${length > 1 ? 'pages' : 'page'} sewn into his quilt so far.`;
   $('remind').onclick = () => remindHim(bit);
   $('again').hidden = !bit;
   $('welcome').hidden = Boolean(bit);
-  if (bit) {
-    const { says, means, lang } = fixed('forgot_bit', bit.line.lang);
-    bittu.mood('confused');
-    bubble(says, means, lang);
-  } else {
-    bittu.mood('waiting');
-    bubble(LINES.ask_next['hi-IN'], LINES.ask_next['en-IN'], 'hi-IN');
-    $('bubble').classList.add('big');
-  }
+  greet();
 }
 
 /* The next evening */
@@ -508,7 +556,6 @@ async function forgetByTomorrow({ page: coming, lang, spoken, told, lookBack }) 
   if (lookBack?.about) form.append('about', JSON.stringify(lookBack.about));
   const { bit } = await post('/api/tomorrow', form);
   if (!bit) return null;
-  prepare(fixed('forgot_bit', bit.line.lang), bit.line);
   const { title, credit, lang: written, paragraphs, names } = page;
   return keep({ ...bit, spoken, page: { title, credit, lang: written, paragraphs, names } });
 }
@@ -518,6 +565,7 @@ async function skipToTomorrow() {
   const { page, forgotten } = night;
   scene('sleep');
   const dayGoesBy = $('day').getAnimations().map(({ finished }) => finished);
+  forgotten.then((bit) => bit && prepare(fixed('forgot_bit', bit.line.lang), bit.line));
   const [{ value: bit }] = await Promise.allSettled([forgotten, ...dayGoesBy]);
   if (mine !== step) return;
   if (bit) remindHim({ ...bit, page: await page });
@@ -526,12 +574,26 @@ async function skipToTomorrow() {
 
 /** He asks about something you told him another night. */
 async function remindHim(bit) {
-  newStep();
-  newNight(Promise.resolve(bit.page), bit.line.lang, { spoken: bit.spoken, question: bit.line, reminding: bit });
-  prepare(bit.line, fixed('remembered'), fixed('thinking'));
+  const mine = newStep();
+  const lang = $('lang').value || bit.line.lang;
+  newNight(Promise.resolve(bit.page), lang, { spoken: bit.spoken, question: bit.line, reminding: bit });
+  const question = inLanguage(lang, bit);
+  question.then((line) => prepare(line, fixed('remembered', lang), fixed('thinking', lang)));
   scene('talk');
   talkState('waiting', 'Tap and remind him');
-  if (await say(fixed('forgot_bit'), 'confused')) ask(bit.line);
+  if (!(await say(fixed('forgot_bit'), 'confused'))) return;
+  const line = await question;
+  if (mine === step) ask(line);
+}
+
+/** His question, in another language if you have picked one since that night. */
+async function inLanguage(lang, { line, para, page }) {
+  if (line.lang === lang) return line;
+  const form = pageForm(page);
+  form.append('lang', lang);
+  form.append('about', JSON.stringify({ q: line.means || line.says, a: page.paragraphs[para].slice(0, 200) }));
+  const { bit } = await post('/api/tomorrow', form);
+  return bit?.line ?? line;
 }
 
 /** `took` says how your reminder fits the page: "right", "wrong", "forgot" or "aside". */
@@ -563,6 +625,11 @@ async function takeReminder(took) {
 
 /* Taps */
 
+$('lang').onchange = ({ target }) => {
+  newStep();
+  remember('picked', target.value);
+  voice.play(greet().voice).catch(console.warn);
+};
 document.querySelectorAll('[data-sample]').forEach((button) => {
   button.onclick = () => openSample(button.dataset.sample);
 });
@@ -607,6 +674,8 @@ $('more').onclick = $('leave').onclick = async () => {
 document.onvisibilitychange = () => {
   if (!document.hidden && !night) goHome();
 };
+
+window.onresize = () => showPatches($('quilt'), allPatches());
 
 talkBy('talk');
 goHome();

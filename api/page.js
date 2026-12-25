@@ -12,7 +12,7 @@ const MOST_PHOTO = 4_000_000; // Vercel takes 4.5 MB at most, and the browser sh
 const MOST_TEXT = 12_000;
 const LEAST_TEXT = 120; // less than this is a cover, a wall or a blur, not a page
 
-/** The names help Sarvam hear them right. Bittu can manage without them. */
+/** The names help Sarvam hear them right. Aryan can manage without them. */
 async function namesOn(text) {
   const reply = await chat({
     model: 'sarvam-105b-conversations',

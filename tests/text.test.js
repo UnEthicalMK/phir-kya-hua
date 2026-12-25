@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { onlySaid, script } from '../lib/text.js';
+import { onlySaid, script, spelledAs } from '../lib/text.js';
 
 test('finds the bit that the page does not say', () => {
   const q = 'What did Hamid buy for three paise?';
@@ -29,4 +29,16 @@ test('writes the first telling as it is, and an answer next to its question', ()
   assert.equal(script([answer]), 'Child: Why?\nReader: To buy tongs.');
   assert.equal(script([first, answer]), 'Reader: He went to the fair.\nChild: Why?\nReader: To buy tongs.');
   assert.equal(script([]), '');
+});
+
+test('spells a name the way the page does', () => {
+  assert.equal(spelledAs(['हामिद'], 'हमिद ने क्या खरीदा?'), 'हामिद ने क्या खरीदा?');
+  assert.equal(spelledAs(['अमीना', 'मोहसिन'], 'मोहसीनने अमिनाला काय दिलं?'), 'मोहसिनने अमीनाला काय दिलं?');
+  assert.equal(spelledAs(['হামিদ'], 'হামীদের দাদি কেন কাঁদলেন?'), 'হামিদের দাদি কেন কাঁদলেন?');
+});
+
+test('leaves words alone that only look like a name', () => {
+  const line = 'सलमा ने नूर को सलाम क्यों किया?';
+  assert.equal(spelledAs(['सलमा', 'नूरे'], line), line);
+  assert.equal(spelledAs(['Ronald Read'], line), line);
 });

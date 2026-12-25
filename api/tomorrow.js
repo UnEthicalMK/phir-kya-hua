@@ -1,16 +1,16 @@
-// Bittu has fallen asleep. What will he have forgotten by tomorrow?
+// Aryan has fallen asleep. What will he have forgotten by tomorrow?
 //
 // POST a form with
 //   paragraphs, names, earlier  as in tell.js
-//   lang                        the language he spoke tonight
+//   lang                        the language he talked in tonight
 //   about                       what sent the reader back to the page, as JSON {"q", "a"}, if anything did
 //
 // Returns { bit: { para, line } }: his question, and the paragraph that answers
 // it. The browser keeps it until tomorrow. `bit` is null if there is nothing to ask.
 
+import { answerIn } from '../public/languages.js';
 import { langIn, pageIn, turnsIn } from '../lib/form.js';
 import { forget, parseFacts } from '../lib/tomorrow.js';
-import { answerIn } from '../lib/bittu.js';
 import { withVoice } from '../lib/sign.js';
 import { allow } from '../lib/limits.js';
 import { badRequest, failed, tooMany } from '../lib/trouble.js';

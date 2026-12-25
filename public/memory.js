@@ -1,6 +1,6 @@
-// What Bittu has forgotten, and when he asks about it again.
-//
-// It is all kept in this browser. There is no login and no database.
+// What Aryan has forgotten, and when he asks about it again.
+
+import { recall, remember } from './store.js';
 
 const KEY = 'forgotten';
 const MOST = 20;
@@ -28,20 +28,7 @@ export function pickDue({ bits, asked }, day) {
   return bits.filter(({ due }) => due <= day).sort((a, b) => a.due - b.due)[0] ?? null;
 }
 
-function read() {
-  try {
-    return JSON.parse(localStorage.getItem(KEY)) ?? { bits: [], asked: null };
-  } catch {
-    return { bits: [], asked: null };
-  }
-}
-function write(memory) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(memory));
-  } catch {
-    // Some browsers keep nothing between visits. Then he forgets that he forgot.
-  }
-}
+const read = () => recall(KEY) ?? { bits: [], asked: null };
 
 const samePage = (one) => (other) => one.page.paragraphs[0] === other.page.paragraphs[0];
 
@@ -49,7 +36,7 @@ const samePage = (one) => (other) => one.page.paragraphs[0] === other.page.parag
 export function keep(bit) {
   const { bits, asked } = read();
   const kept = { ...bit, times: 0, due: today() + PAUSES[0] };
-  write({ asked, bits: [...bits.filter((other) => !samePage(bit)(other)), kept].slice(-MOST) });
+  remember(KEY, { asked, bits: [...bits.filter((other) => !samePage(bit)(other)), kept].slice(-MOST) });
   return kept;
 }
 
@@ -60,6 +47,6 @@ export function settle(bit, remembered) {
   const { bits } = read();
   const next = afterAsking(bits.find(samePage(bit)) ?? bit, remembered, today());
   const others = bits.filter((other) => !samePage(bit)(other));
-  write({ asked: today(), bits: next ? [...others, next] : others });
+  remember(KEY, { asked: today(), bits: next ? [...others, next] : others });
   return next && next.due - today();
 }

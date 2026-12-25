@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { answerIn, firstQuestion, LANGUAGES, parseLine } from '../lib/bittu.js';
+import { firstQuestion, parseLine } from '../lib/child.js';
 import { isOurs, withVoice } from '../lib/sign.js';
-import { LINES, NAMES } from '../public/lines.js';
+import { answerIn, LANGUAGES, OWN_NAMES } from '../public/languages.js';
+import { LINES } from '../public/lines.js';
 
 test('every fixed line exists in every language he speaks', () => {
   const spoken = Object.keys(LANGUAGES).sort();
-  assert.deepEqual(Object.keys(NAMES).sort(), spoken);
+  assert.deepEqual(Object.keys(OWN_NAMES).sort(), spoken);
   for (const [name, line] of Object.entries(LINES)) assert.deepEqual(Object.keys(line).sort(), spoken, name);
 });
 

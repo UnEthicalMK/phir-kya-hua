@@ -1,13 +1,13 @@
 # Phir Kya Hua?
 
-**Read a page. Close the book. Tell Bittu the story.**
+**Read a page. Close the book. Tell Aryan the story.**
 
-Bittu is six, and he should be asleep. Instead he wants to know what you read tonight. You tell him in your own words and your own language, and he keeps asking the question every Indian child asks: *phir kya hua?* Then what happened?
+Aryan is six, and he should be asleep. Instead he wants to know what you read tonight. You tell him in your own words and your own language, and he keeps asking the question every Indian child asks: *phir kya hua?* Then what happened?
 
 If you mix something up, he does not say "wrong". He gets confused:
 
 > **You:** Hamid ne mele mein khilauna kharida. Ghar aaya toh Dadi ro padin.
-> **Bittu:** Khilauna? Phir Dadi ro kyun padin?
+> **Aryan:** Khilauna? Phir Dadi ro kyun padin?
 
 Then the app opens your page again with every light off except one: the paragraph that answers him. You read those few lines once more, close the book, and tell him again. "Ohh, ab samjha!"
 
@@ -18,15 +18,19 @@ Most of what we read is gone in a week, because we never have to bring it back t
 ## How a night goes
 
 1. **Read.** Two pages of any printed book, or the short story in the app.
-2. **Take a photo** of the page, so that Bittu can follow. Then close the book.
+2. **Take a photo** of the page, so that Aryan can follow. Then close the book.
 3. **Tell him**, for up to half a minute at a time, or type to him if the room is quiet. He asks what happened next, or why.
 4. **Look back, once.** If you mix something up, or you tell him that you don't remember, one paragraph lights up on your own photo.
-5. **He falls asleep** when you reach the end of the page, or after five turns.
+5. **He falls asleep** when you reach the end of the page, or after five turns. The page is sewn into his quilt, with its first letter on the patch, so you can see how much you have read.
 6. **Tomorrow he has forgotten a bit.** You remind him from memory. If you have forgotten it too, the paragraph lights up again. He asks once more after three days, and after a week.
 
 To see step 6 without waiting a day, tap **Skip to tomorrow** when he has fallen asleep.
 
-He understands the 22 scheduled languages and English, and answers in 11 of them: Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Odia, Malayalam, Punjabi and English. There is no language menu. The book and the telling can be in different languages, so you can read in English and tell him in Tamil. If you type, English letters are fine: "Hamid ne chimta kharida".
+## Languages
+
+- **The book** can be in English or in any of the 22 scheduled languages of India.
+- **You** can tell him the story in any of them too. It need not be the language of the book, so you can read in English and tell him in Tamil. If you type, English letters are fine: "Hamid ne chimta kharida".
+- **Aryan** talks in the language you pick on the first screen. If you pick nothing, he answers in the one you speak. He speaks 11 of these: Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Odia, Malayalam, Punjabi and English. If you talk one of the other 12, he understands you and answers in Hindi.
 
 ## What does what
 
@@ -37,8 +41,8 @@ He understands the 22 scheduled languages and English, and answers in 11 of them
 | Names the language, if you type | Sarvam Language Identification |
 | Decides if anything got mixed up, and picks the paragraph to light up | Sarvam Prism |
 | Looks for the places that may be mixed up | Sarvam 105B |
-| Writes what Bittu asks, tonight and tomorrow | Sarvam 105B Conversations |
-| Speaks as Bittu | Bulbul v3 |
+| Writes what Aryan asks, tonight and tomorrow | Sarvam 105B Conversations |
+| Speaks as Aryan | Bulbul v3 |
 
 ### Why he rarely doubts you when you are right
 
@@ -49,7 +53,7 @@ A child who doubts a right telling is just annoying, so the check leans towards 
 - So you can add an opinion, or something you know from an earlier chapter, and he still believes you.
 - A short answer is checked together with his question and with what you told him before. On its own, nobody knows who "he brought them for her" is about.
 - The check uses the words as you spoke them. In an English translation, the tongs in the story turned into "a pan" and "a small knife".
-- The model that writes Bittu's lines never sees the page, so he cannot give the answer away.
+- The model that writes Aryan's lines never sees the page, so he cannot give the answer away.
 
 ### What he forgets
 
@@ -71,7 +75,7 @@ You need [Node.js](https://nodejs.org) 20.12 or newer and a key from [dashboard.
 | --- | --- |
 | `npm start` | Runs the app |
 | `npm test` | Runs the tests that need no key |
-| `npm run tellings` | Tells Bittu 24 stories and prints the score. It uses about ₹2 of credit. |
+| `npm run tellings` | Tells Aryan 24 stories and prints the score. It uses about ₹2 of credit. |
 | `npm run tellings reminders` | Tries the 56 answers to things he has forgotten. It costs less than ₹1. |
 
 ## Put it online
@@ -81,17 +85,17 @@ Import the repository in [Vercel](https://vercel.com/new), add `SARVAM_API_KEY` 
 ## Where things are
 
 ```
-public/    the page itself: Bittu's face, the quilt, the microphone, his voice, his memory
+public/    the page itself: Aryan's face, his quilt, the microphone, his voice, his memory
 api/       page.js reads a photo, tell.js hears a telling, speak.js speaks a line,
            tomorrow.js picks what he forgets, remind.js hears your reminder
-lib/       the calls to Sarvam, the check, and what Bittu says
+lib/       the calls to Sarvam, the check, and what Aryan says
 scripts/   the local server and the telling test
 tests/     tests, and the tellings
 ```
 
 ## Privacy
 
-The key stays on the server. The app has no accounts and no database. A photo or a recording goes to Sarvam to be read or heard, and the app itself keeps neither. What he will ask you tomorrow, with the text of that page, is kept in your own browser. The microphone is on only while you are telling the story.
+The key stays on the server. The app has no accounts and no database. A photo or a recording goes to Sarvam to be read or heard, and the app itself keeps neither. Your patches, the language you picked, and what he will ask you tomorrow with the text of that page are kept in your own browser. The microphone is on only while you are telling the story.
 
 ## Credits
 

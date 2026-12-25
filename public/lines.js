@@ -1,22 +1,6 @@
-// Bittu's fixed lines, for the moments that are the same every night. The app
-// fetches their sound ahead of time, so that he can answer at once.
-//
-// He speaks these 11 languages. In Tamil, Telugu, Kannada and Malayalam he is
-// called Chinnu.
-
-export const NAMES = {
-  'hi-IN': 'बिट्टू',
-  'bn-IN': 'বিট্টু',
-  'mr-IN': 'बिट्टू',
-  'te-IN': 'చిన్ను',
-  'ta-IN': 'சின்னு',
-  'gu-IN': 'બિટ્ટુ',
-  'kn-IN': 'ಚಿನ್ನು',
-  'od-IN': 'ବିଟ୍ଟୁ',
-  'ml-IN': 'ചിന്നു',
-  'pa-IN': 'ਬਿੱਟੂ',
-  'en-IN': 'Bittu',
-};
+// Aryan's fixed lines, for the moments that are the same every night, in the 11
+// languages he speaks. The app fetches their sound ahead of time, so that he can
+// answer at once.
 
 export const LINES = {
   // The page has just opened.
@@ -35,17 +19,17 @@ export const LINES = {
   },
   // The page has just closed, and he wants the story.
   hello: {
-    'hi-IN': 'मैं बिट्टू! आज क्या पढ़ा? सुनाओ ना, सुनाओ ना!',
-    'bn-IN': 'আমি বিট্টু! আজ কী পড়লে? বলো না, বলো না!',
-    'mr-IN': 'मी बिट्टू! आज काय वाचलं? सांगा ना, सांगा ना!',
-    'te-IN': 'నేను చిన్నూని! ఈరోజు ఏం చదివారు? చెప్పండి, చెప్పండి!',
-    'ta-IN': 'நான் சின்னு! இன்னைக்கு என்ன படிச்சீங்க? சொல்லுங்க, சொல்லுங்க!',
-    'gu-IN': 'હું બિટ્ટુ! આજે શું વાંચ્યું? કહો ને, કહો ને!',
-    'kn-IN': 'ನಾನು ಚಿನ್ನು! ಇವತ್ತು ಏನು ಓದಿದ್ರಿ? ಹೇಳಿ, ಹೇಳಿ!',
-    'od-IN': "ମୁଁ ବିଟ୍ଟୁ! ଆଜି କ'ଣ ପଢ଼ିଲ? କୁହ ନା, କୁହ ନା!",
-    'ml-IN': 'ഞാൻ ചിന്നു! ഇന്ന് എന്താ വായിച്ചത്? പറയൂ, പറയൂ!',
-    'pa-IN': 'ਮੈਂ ਬਿੱਟੂ! ਅੱਜ ਕੀ ਪੜ੍ਹਿਆ? ਦੱਸੋ ਨਾ, ਦੱਸੋ ਨਾ!',
-    'en-IN': "I'm Bittu! What did you read today? Tell me, tell me!",
+    'hi-IN': 'मैं आर्यन! आज क्या पढ़ा? सुनाओ ना, सुनाओ ना!',
+    'bn-IN': 'আমি আরিয়ান! আজ কী পড়লে? বলো না, বলো না!',
+    'mr-IN': 'मी आर्यन! आज काय वाचलं? सांगा ना, सांगा ना!',
+    'te-IN': 'నేను ఆర్యన్! ఈరోజు ఏం చదివారు? చెప్పండి, చెప్పండి!',
+    'ta-IN': 'நான் ஆர்யன்! இன்னைக்கு என்ன படிச்சீங்க? சொல்லுங்க, சொல்லுங்க!',
+    'gu-IN': 'હું આર્યન! આજે શું વાંચ્યું? કહો ને, કહો ને!',
+    'kn-IN': 'ನಾನು ಆರ್ಯನ್! ಇವತ್ತು ಏನು ಓದಿದ್ರಿ? ಹೇಳಿ, ಹೇಳಿ!',
+    'od-IN': "ମୁଁ ଆର୍ଯ୍ୟନ! ଆଜି କ'ଣ ପଢ଼ିଲ? କୁହ ନା, କୁହ ନା!",
+    'ml-IN': 'ഞാൻ ആര്യൻ! ഇന്ന് എന്താ വായിച്ചത്? പറയൂ, പറയൂ!',
+    'pa-IN': 'ਮੈਂ ਆਰੀਅਨ! ਅੱਜ ਕੀ ਪੜ੍ਹਿਆ? ਦੱਸੋ ਨਾ, ਦੱਸੋ ਨਾ!',
+    'en-IN': 'My name is Aryan! What did you read today? Tell me, tell me!',
   },
   // He heard you and is working it out. Plays while Sarvam checks.
   thinking: {

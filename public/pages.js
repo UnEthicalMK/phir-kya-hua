@@ -1,4 +1,4 @@
-// The page to try Bittu with, if you have no book beside you. It is a short new
+// The page to try Aryan with, if you have no book beside you. It is a short new
 // retelling of the end of Premchand's story, written for this project.
 
 export const IDGAH = {

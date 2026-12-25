@@ -1,4 +1,4 @@
-// Bittu says one line out loud.
+// Aryan says one line out loud.
 //
 // GET ?lang=hi-IN&text=...            one of his fixed lines
 // GET ?lang=hi-IN&text=...&by=...     a line this server wrote and signed

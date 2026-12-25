@@ -1,4 +1,4 @@
-// Draws Bittu and moves his face.
+// Draws Aryan and moves his face.
 //
 // Every face is a small set of numbers. Changing the mood changes the targets,
 // and springs carry the drawing there, so his hair and head overshoot a little,
@@ -90,10 +90,10 @@ const HANDS = [84, 276]
 const svg = (inside) => `<svg viewBox="0 0 360 340" aria-hidden="true" focusable="false">${inside}</svg>`;
 
 /**
- * Puts Bittu into two layers: his head goes behind the quilt or the book, and
+ * Puts Aryan into two layers: his head goes behind the quilt or the book, and
  * his hands hold its edge from the front. The edge is at 262 of 340 from the top.
  */
-export function drawBittu(behind, front) {
+export function drawChild(behind, front) {
   behind.innerHTML = svg(HEAD);
   front.innerHTML = svg(HANDS);
   const part = Object.fromEntries(
