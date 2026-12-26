@@ -1,6 +1,6 @@
 {
   "name": "phir-kya-hua",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Read a page, close the book, and tell the story to Aryan, who always asks: phir kya hua?",
   "type": "module",
   "private": true,

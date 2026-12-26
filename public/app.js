@@ -4,7 +4,7 @@
 // remind him.
 
 import { drawChild } from './child.js';
-import { LANGUAGES, OWN_NAMES } from './languages.js';
+import { LANGUAGES, nameOf, OWN_NAMES, UNDERSTOOD, WRITTEN_ONLY } from './languages.js';
 import { LINES } from './lines.js';
 import { dueToday, keep, settle } from './memory.js';
 import { IDGAH } from './pages.js';
@@ -14,6 +14,7 @@ import { drawQuilt, showPatches } from './quilt.js';
 import { LONGEST, Recorder } from './recorder.js';
 import { recall, remember } from './store.js';
 import { Voice } from './voice.js';
+import { WRITTEN } from './written.js';
 
 /** After this many turns he falls asleep, however much is left. */
 const TURNS = 5;
@@ -34,6 +35,7 @@ const TROUBLE = {
 };
 
 const $ = (id) => document.getElementById(id);
+const code = (lang) => lang.split('-')[0];
 const child = drawChild($('behind'), $('hands'));
 const voice = new Voice((loudness) => child.mouth(loudness));
 const recorder = new Recorder();
@@ -77,7 +79,7 @@ function scene(name) {
 function bubble(says, means = '', lang = 'en-IN') {
   $('bubble').className = says.length > 38 ? 'bubble long' : 'bubble';
   $('says').textContent = says;
-  $('says').lang = lang.slice(0, 2);
+  $('says').lang = code(lang);
   $('means').textContent = means;
   fit();
 }
@@ -141,22 +143,27 @@ const sew = (seconds) => stitches.forEach((stitch, i) => stitch.classList.toggle
 /* The language he talks in */
 
 const option = (lang) => {
-  const [own, name] = [OWN_NAMES[lang], LANGUAGES[lang]];
+  const [own, name] = [OWN_NAMES[lang], nameOf(lang)];
   return `<option value="${lang}">${own === name ? name : `${own} (${name})`}</option>`;
 };
-$('lang').insertAdjacentHTML('beforeend', Object.keys(LANGUAGES).map(option).join(''));
+const group = (label, langs) => `<optgroup label="${label}">${Object.keys(langs).map(option).join('')}</optgroup>`;
+$('lang').insertAdjacentHTML(
+  'beforeend',
+  group('He speaks', LANGUAGES) + group('He speaks Hindi, and you read', WRITTEN_ONLY),
+);
 $('lang').value = recall('picked') ?? '';
 
 /* What Aryan says */
 
-/** One of his fixed lines. */
+/** One of his fixed lines. If he cannot speak your language, he says it in Hindi. */
 function fixed(name, lang = night.lang) {
-  const says = LINES[name][lang];
+  const line = LINES[name];
+  const aloud = lang in line ? lang : 'hi-IN';
   return {
     lang,
-    says,
-    means: lang === 'en-IN' ? '' : LINES[name]['en-IN'],
-    voice: `/api/speak?${new URLSearchParams({ lang, text: says })}`,
+    says: line[lang] ?? WRITTEN[lang][name],
+    means: lang === 'en-IN' ? '' : line['en-IN'],
+    voice: `/api/speak?${new URLSearchParams({ lang: aloud, text: line[aloud] })}`,
   };
 }
 
@@ -181,10 +188,10 @@ async function say(line, mood) {
 
 /** The language you picked for him. Otherwise the one you spoke last time, or the first Indian one of your browser. */
 function favouriteLang() {
-  const known = (lang) => lang in LANGUAGES;
+  const known = (lang) => UNDERSTOOD.includes(lang);
   const last = $('lang').value || recall('lang');
   if (known(last)) return last;
-  const wanted = navigator.languages.map((lang) => `${lang.split('-')[0]}-IN`);
+  const wanted = navigator.languages.map((lang) => `${code(lang)}-IN`);
   return wanted.find((lang) => known(lang) && lang !== 'en-IN') ?? 'hi-IN';
 }
 
@@ -416,7 +423,8 @@ async function react(result) {
   night.lang = lang;
   night.spoken = spoken;
   remember('lang', lang);
-  $('heard').textContent = `He heard: “${heard}”`;
+  const words = Object.assign(document.createElement('bdi'), { lang: spoken ? code(spoken) : '', textContent: heard });
+  $('heard').replaceChildren('He heard: “', words, '”');
   $('heard').hidden = typing();
   $('words').value = '';
   if (night.reminding) {
@@ -499,23 +507,33 @@ async function goToSleep() {
   endCard({
     recap: lookBack ? 'One bit sent you back to the page:' : 'He fell asleep listening to your story.',
     kept: lookBack && page.paragraphs[lookBack.para],
-    later: 'By tomorrow he will have forgotten a bit of it.',
+    later: 'By tomorrow he will forget a bit.',
     more: 'Read another page',
+    days: 1,
     skip: true,
   });
 
   if ((await tonight.forgotten) || night !== tonight) return;
   $('later').textContent = '';
+  $('calendar').hidden = true;
   $('skip').hidden = true;
 }
 
-function endCard({ recap, kept, later, more, skip = false }) {
+/** `days` until he asks about it again, or null if he will not. */
+function endCard({ recap, kept, later, more, days, skip = false }) {
   scene('end');
   $('recap').textContent = recap;
   $('kept').textContent = kept ?? '';
   $('kept').hidden = !kept;
   $('later').textContent = later;
   $('more').textContent = more;
+  $('calendar').hidden = !days;
+  if (days) {
+    const at = new Date();
+    at.setDate(at.getDate() + days);
+    $('calendar').href = `/api/calendar?at=${at.toISOString()}`;
+    $('calendar').textContent = days === 1 ? 'Remind me tomorrow' : `Remind me in ${days} days`;
+  }
   $('skip').hidden = !skip;
 }
 
@@ -618,6 +636,7 @@ async function takeReminder(took) {
     kept: bit.page.paragraphs[bit.para],
     later: days ? later : 'You know this one for good now.',
     more: 'Tell him a new page',
+    days,
   });
   const line = remembered ? 'remembered' : right ? 'understood' : 'oh_really';
   if (await say(fixed(line), 'happy')) say(fixed('ask_next'), 'waiting');
