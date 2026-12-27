@@ -1,15 +1,22 @@
-// The photo of the reader's own page.
+// The photo or the screenshot of the reader's own page.
 
-const LONGEST_SIDE = 2000;
+// About 1500 by 2000 for a photo. Counting pixels, and not the longest side,
+// keeps the letters readable in a long and narrow screenshot.
+const MOST_PIXELS = 3_000_000;
 
-/** Turns a camera photo into an upright JPEG that is small enough to send. */
+/** Turns a picture into an upright JPEG that is small enough to send. */
 export async function shrink(file) {
-  const picture = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  const scale = Math.min(1, LONGEST_SIDE / Math.max(picture.width, picture.height));
+  // The browser turns a photo upright by itself.
+  const picture = await createImageBitmap(file);
+  const scale = Math.min(1, Math.sqrt(MOST_PIXELS / (picture.width * picture.height)));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(picture.width * scale);
   canvas.height = Math.round(picture.height * scale);
-  canvas.getContext('2d').drawImage(picture, 0, 0, canvas.width, canvas.height);
+  const context = canvas.getContext('2d');
+  // A screenshot can have see-through edges, and a JPEG would turn them black.
+  context.fillStyle = '#fff';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(picture, 0, 0, canvas.width, canvas.height);
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85));
   return {
     file: new File([blob], 'page.jpg', { type: 'image/jpeg' }),
@@ -19,11 +26,11 @@ export async function shrink(file) {
   };
 }
 
-/** Moves in on one paragraph of the photo and turns the lights off around it. */
+/** Moves in on one paragraph of the picture and turns the lights off around it. */
 export function layOutPhoto(leaf, { photo, width, height }, [left, top, right, bottom]) {
   const frame = document.createElement('div');
   frame.className = 'photo';
-  const image = Object.assign(new Image(), { src: photo, alt: 'The photo of your page' });
+  const image = Object.assign(new Image(), { src: photo, alt: 'Your page' });
   const light = document.createElement('div');
   light.className = 'lit';
   frame.append(image, light);

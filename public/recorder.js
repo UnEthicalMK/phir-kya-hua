@@ -1,5 +1,5 @@
 // Listens through the microphone. The microphone is on only while you are
-// telling the story, and is let go as soon as you stop.
+// telling him something, and is let go as soon as you stop.
 
 /** Sarvam hears up to 30 seconds at a time, so he interrupts just before that. */
 export const LONGEST = 29;

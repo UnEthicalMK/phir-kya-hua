@@ -1,5 +1,5 @@
 {
- "about": "Tellings of short pages, for trying out how Aryan checks a story. The pages and the tellings were written for this project. \"first\" and \"fresh\" are plain tellings. In \"talk\" people add opinions and things they know from elsewhere, and make small slips, the way they do when they talk. Under \"answers\" the reader has told the start (\"before\") and now answers his question (\"asked\"). \"written\" holds tellings in the 12 languages that he understands but cannot speak: a model translated them, and no native speaker has checked them. In \"reminders\" he has forgotten something and asks about it the next evening. The pages are the ones above.",
+ "about": "Tellings of short pages, for trying out how Aryan checks them. The pages and the tellings were written for this project. \"first\" and \"fresh\" are plain tellings. In \"talk\" people add opinions and things they know from elsewhere, and make small slips, the way they do when they talk. \"ideas\" is about a page of philosophy, the one in the app. In \"short\" people say one sentence and no more, about the two pages in the app. Under \"answers\" the reader has told the start (\"before\") and now answers his question (\"asked\"). \"written\" holds tellings in the 12 languages that he understands but cannot speak: a model translated them, and no native speaker has checked them. In \"reminders\" he has forgotten something and asks about it the next evening. The pages are the ones above.",
  "first": [
   {
    "page": "idgah",
@@ -674,6 +674,201 @@
      "kind": "wrong",
      "lang": "bn-IN",
      "text": "দাদু মিঠুকে খুব বকলেন কারণ সে চশমা লুকিয়েছিল।"
+    }
+   ]
+  }
+ ],
+ "ideas": [
+  {
+   "page": "chariot",
+   "paragraphs": [
+    "King Milinda loved to argue, and few people could answer him. One day he went to see a monk and asked his name. \"People call me Nagasena,\" said the monk. \"But that is only a name. There is no such person here.\"",
+    "The king laughed. \"Then who wears your robe? Who eats your food? If there is no Nagasena, who is talking to me?\"",
+    "Nagasena asked, \"Did you come here on foot, or in a chariot?\" \"In a chariot,\" said the king. \"Then show me the chariot. Is it the wheels?\" \"No.\" \"The axle? The reins?\" \"No.\"",
+    "\"Then is it all the parts lying in a heap?\" \"No,\" said the king. \"I look and look, and I find no chariot,\" said Nagasena. \"You are such a great king. Why did you not tell me the truth?\"",
+    "The king thought for a while. \"I did tell the truth,\" he said. \"When the wheels, the axle and the reins are put together in the right way, people call it a chariot. It is a name for all of them together.\"",
+    "\"It is just the same with me,\" said Nagasena. \"When a body, feelings and thoughts come together, people call it Nagasena.\" The king was delighted. Nobody had ever given him such an answer."
+   ],
+   "tellings": [
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "This king loved to argue. He asks a monk his name and the monk says it's Nagasena, but that's only a name, there is nobody here. Then he turns it round on the king and asks him what his chariot really is, because it's not the wheels and it's not the axle."
+    },
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "Honestly it's quite deep. It says you are like a chariot. No single part of it is the chariot, it's a name for all the parts put together, and it's the same with a person, body and feelings and thoughts. I've read something like that about the Buddha too."
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "एक राजा थे जो सबसे बहस करते थे। वो एक भिक्षु से मिले, तो उन्होंने पूछा कि आप कौन हैं। भिक्षु ने कहा नागसेन तो बस नाम है। फिर उन्होंने रथ वाली बात समझाई, कि ना पहिया रथ है ना लगाम, सब मिलकर रथ बनता है।"
+    },
+    {
+     "kind": "right",
+     "lang": "ta-IN",
+     "text": "ஒரு ராஜாவும் ஒரு துறவியும் பேசிக்கிறாங்க. தேர்னா என்ன, சக்கரமா, கடிவாளமான்னு துறவி கேக்குறாரு. எல்லாம் சேர்ந்தா தான் தேர்னு ராஜா சொல்றாரு."
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "So the king walked all the way there on foot, and the monk asked him what a chariot is."
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "The monk asks what a chariot is, and in the end the king says it's the wheels. The wheels are the chariot, because without them it can't move."
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "नागसेन ने रथ वाली बात समझाई, पर राजा को बहुत ग़ुस्सा आ गया और उन्होंने नागसेन को वहाँ से भगा दिया।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "मतलब इसमें ये बताया है कि इंसान बस उसका शरीर है, और कुछ नहीं। जैसे रथ होता है वैसे ही।"
+    }
+   ]
+  }
+ ],
+ "short": [
+  {
+   "page": "idgah",
+   "paragraphs": [
+    "At the fair, Hamid's friends bought clay toys. Mahmood took a soldier, Mohsin a water-carrier and Noore a lawyer. Then they all ate sweets. Hamid had only three paise. He was tempted, but he bought nothing.",
+    "Further on there was an ironmonger's stall with tongs on it. Hamid remembered that his grandmother had no tongs. When she took rotis off the griddle, her fingers got burned.",
+    "The shopkeeper first asked for six paise, then five. Hamid gathered his courage, asked, \"Will you take three?\" and walked on, afraid of a scolding. The shopkeeper called him back and gave him the tongs.",
+    "His friends laughed. \"Silly, what will you do with tongs?\" Hamid put them on his shoulder like a gun and said, \"Your toys will break the moment they fall. My tongs are brave!\" Soon everyone wanted a turn at holding them.",
+    "When he got home, his grandmother Amina picked him up in her arms. Then she saw the tongs and beat her chest. \"It's past noon and you haven't eaten or drunk a thing! Was this all you could find in the whole fair?\"",
+    "Hamid said softly, \"Your fingers used to burn on the griddle, so I brought these.\" All of Grandma's anger melted away. She began to cry, and to bless Hamid. Hamid could not understand why she was crying."
+   ],
+   "tellings": [
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "Hamid bought sweets for himself."
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "His grandmother laughed when she saw the tongs."
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "The shopkeeper asked for ten rupees."
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "Hamid bought the tongs for his mother."
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "हामिद ने मिठाई ख़रीदी।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "हामिद के दोस्तों ने चिमटे ख़रीदे।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "ta-IN",
+     "text": "ஹமீது மிட்டாய் வாங்கி சாப்பிட்டான்."
+    },
+    {
+     "kind": "wrong",
+     "lang": "te-IN",
+     "text": "హమీద్ ఒక బెలూన్ కొన్నాడు."
+    },
+    {
+     "kind": "wrong",
+     "lang": "mr-IN",
+     "text": "हमीदने आजीसाठी साडी घेतली."
+    },
+    {
+     "kind": "wrong",
+     "lang": "bn-IN",
+     "text": "হামিদের হাত পুড়ে যেত রুটি বানাতে গিয়ে।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "kn-IN",
+     "text": "ಹಮೀದ್ ತಂಗಿಗೆ ಇಕ್ಕಳ ಕೊಟ್ಟ."
+    },
+    {
+     "kind": "wrong",
+     "lang": "ml-IN",
+     "text": "ഹമീദ് ഒരു പന്ത് വാങ്ങി."
+    },
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "Hamid bought tongs for his grandmother."
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "हामिद के पास सिर्फ़ तीन पैसे थे।"
+    },
+    {
+     "kind": "right",
+     "lang": "ta-IN",
+     "text": "பாட்டி அழுதுட்டாங்க."
+    },
+    {
+     "kind": "right",
+     "lang": "te-IN",
+     "text": "హమీద్ ఫ్రెండ్స్ బొమ్మలు కొన్నారు."
+    }
+   ]
+  },
+  {
+   "page": "chariot",
+   "tellings": [
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "The king came on foot."
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "The king got angry with the monk."
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "राजा का नाम नागसेन था।"
+    },
+    {
+     "kind": "wrong",
+     "lang": "en-IN",
+     "text": "A chariot is just the wheels."
+    },
+    {
+     "kind": "wrong",
+     "lang": "ta-IN",
+     "text": "துறவி ராஜாவோட பேரைக் கேட்டார்."
+    },
+    {
+     "kind": "wrong",
+     "lang": "hi-IN",
+     "text": "भिक्षु ने कहा कि उसका कोई नाम नहीं है।"
+    },
+    {
+     "kind": "right",
+     "lang": "en-IN",
+     "text": "The king asked the monk his name."
+    },
+    {
+     "kind": "right",
+     "lang": "hi-IN",
+     "text": "राजा रथ में बैठकर आए थे।"
     }
    ]
   }

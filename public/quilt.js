@@ -1,164 +1,151 @@
-// Aryan's godhri: a patchwork quilt of block prints, held together with running
-// stitches. Every page you tell him adds a patch of your own.
+// Aryan's quilt. It is plain cloth at first, held together with running stitches.
+// Every page you tell him adds a patch, so it is your reading that colours it.
 
-const INDIGO = '#23395b';
-const MADDER = '#a63d2f';
-const TURMERIC = '#dc9a26';
-const KHADI = '#ead9b8';
-const LEAF = '#4b6e50';
-const ROSE = '#c67a66';
-const WINE = '#64233a';
+import { titleOf } from './patches.js';
+
+const SEAM = '#e0cfaa';
+const MADDER = '#b1402e';
+const THREAD = '#fff6e3';
 
 const many = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join('');
 const grid = (step, draw) =>
   many(100 / step, (row) => many(100 / step, (col) => draw((col + 0.5) * step, (row + 0.5) * step, row, col)));
 
-// Each print fills a square of 100 by 100.
-const sprig = (ink) =>
-  grid(50, (x, y) =>
-    `<g transform="translate(${x} ${y + 2})" stroke="${ink}" stroke-width="2.6" stroke-linecap="round" fill="${ink}"><path d="M0 15V-4" fill="none"/><circle cy="-11" r="5.2" stroke="none"/><path d="M0 9Q-12 7-12-3Q-2-1 0 9ZM0 9Q12 7 12-3Q2-1 0 9Z" stroke="none"/></g>`);
+// Block prints. Each one fills a square of 100 by 100, in the colour of the thread.
+const sprig = grid(50, (x, y) =>
+  `<g transform="translate(${x} ${y + 2})" stroke-width="2.6"><path d="M0 15V-4" fill="none"/><circle cy="-11" r="5.2" stroke="none"/><path d="M0 9Q-12 7-12-3Q-2-1 0 9ZM0 9Q12 7 12-3Q2-1 0 9Z" stroke="none"/></g>`);
 
-const bandhani = (ink) =>
-  grid(20, (x, y, row, col) => `<circle cx="${x}" cy="${y}" r="${(row + col) % 2 ? 2.4 : 4.6}" fill="${ink}"/>`);
+const bandhani = grid(20, (x, y, row, col) => `<circle cx="${x}" cy="${y}" r="${(row + col) % 2 ? 2.4 : 4.6}" stroke="none"/>`);
 
-const flower = (ink, heart) =>
-  `<g transform="translate(50 50)" fill="${ink}">${many(8, (i) => `<ellipse cy="-25" rx="8" ry="14" transform="rotate(${i * 45})"/>`)}<circle r="8" fill="${heart}"/></g>${[[8, 8], [92, 8], [8, 92], [92, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${ink}"/>`).join('')}`;
+const flower = `<g transform="translate(50 50)" stroke="none">${many(8, (i) => `<ellipse cy="-31" rx="9" ry="16" transform="rotate(${i * 45})"/>`)}</g>`;
 
-const waves = (ink) =>
-  `<g fill="none" stroke="${ink}" stroke-width="5">${many(6, (i) => `<path d="M-5 ${i * 20 - 2}L20 ${i * 20 + 10}L45 ${i * 20 - 2}L70 ${i * 20 + 10}L105 ${i * 20 - 4}"/>`)}</g>`;
+const waves = `<g fill="none" stroke-width="5">${many(6, (i) => `<path d="M-5 ${i * 20 - 2}L20 ${i * 20 + 10}L45 ${i * 20 - 2}L70 ${i * 20 + 10}L105 ${i * 20 - 4}"/>`)}</g>`;
 
-const kairi = (ink, heart) =>
-  `<g transform="translate(50 54) rotate(-14)"><path d="M-2 32C-28 32-32 4-14-10C0-21 14-22 11-38C32-26 34 4 22 20C16 28 8 32-2 32Z" fill="${ink}"/><path d="M-2 21C-16 21-18 5-8-1C0-6 9-7 13-14C20-4 19 8 13 14C9 19 4 21-2 21Z" fill="none" stroke="${heart}" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></g>`;
+const kairi = grid(50, (x, y) =>
+  `<path transform="translate(${x} ${y + 2}) rotate(-14) scale(0.58)" d="M-2 32C-28 32-32 4-14-10C0-21 14-22 11-38C32-26 34 4 22 20C16 28 8 32-2 32Z" stroke="none"/>`);
 
-const jaali = (ink) =>
-  `<g fill="none" stroke="${ink}" stroke-width="3">${grid(50, (x, y) => `<path d="M${x} ${y - 22}L${x + 22} ${y}L${x} ${y + 22}L${x - 22} ${y}Z"/><circle cx="${x}" cy="${y}" r="5" fill="${ink}" stroke="none"/>`)}</g>`;
+const jaali = `<g fill="none" stroke-width="3">${grid(50, (x, y) => `<path d="M${x} ${y - 22}L${x + 22} ${y}L${x} ${y + 22}L${x - 22} ${y}Z"/>`)}</g>`;
 
-const kantha = (ink) =>
-  `<g stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 8">${many(6, (i) => `<path d="M8 ${i * 16 + 10}H94" stroke-dashoffset="${i % 2 ? 7 : 0}"/>`)}</g>`;
+const kantha = `<g fill="none" stroke-width="3" stroke-dasharray="7 8">${many(6, (i) => `<path d="M8 ${i * 16 + 10}H94" stroke-dashoffset="${i % 2 ? 7 : 0}"/>`)}</g>`;
 
-const PATCHES = [
-  [INDIGO, sprig(KHADI)],
-  [TURMERIC, kairi(MADDER, KHADI)],
-  [WINE, bandhani(TURMERIC)],
-  [LEAF, jaali(KHADI)],
-  [KHADI, flower(MADDER, TURMERIC)],
-  [ROSE, kantha(KHADI)],
-  [MADDER, waves(KHADI)],
+const LOOKS = [
+  ['#2f4a7c', sprig],
+  ['#c77f1c', kairi],
+  ['#7a2c48', bandhani],
+  ['#4c7a57', jaali],
+  ['#b1402e', waves],
+  ['#2f7c86', flower],
+  ['#c96a55', kantha],
 ];
 
-// The quilt in its own units. It is scaled to fill the screen below Aryan, and
-// hangs over the bottom by a few pixels.
-const [WIDTH, HEIGHT] = [1200, 700];
-const [COLS, ROWS] = [13, 7];
-const OVERHANG = 60;
-const EDGE = 'M-20 44 C260 44 420 6 600 6 C780 6 940 44 1220 44';
+/* The cloth */
 
-const squareAt = (col, row) => ({ x: col * 100 - 50, y: row * 100 + 34, look: PATCHES[(col * 5 + row * 3) % PATCHES.length] });
+// Room above the patches for the hem, and below them for a line of text.
+const HEM = 58;
+const FOOT = 66;
 
-const cloth = ([colour, print]) =>
-  `<g clip-path="url(#square)"><rect width="100.5" height="100.5" fill="${colour}"/><g opacity=".8">${print}</g></g>`;
-
-const stitches = (thread, opacity) =>
-  `<rect x="5" y="5" width="90" height="90" rx="3" fill="none" stroke="${thread}" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round" opacity="${opacity}"/>`;
-
-export function drawQuilt(element) {
-  const squares = many(ROWS, (row) =>
-    many(COLS, (col) => {
-      const { x, y, look } = squareAt(col, row);
-      return `<g transform="translate(${x} ${y})">${cloth(look)}${stitches('#fff4dc', 0.65)}</g>`;
-    }),
-  );
-  element.innerHTML = `
-    <svg viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
-      <defs>
-        <clipPath id="cloth"><path d="${EDGE} V720 H-20Z"/></clipPath>
-        <clipPath id="square"><path d="M0 0H100.5V100.5H0Z"/></clipPath>
-        <linearGradient id="night" x2="0" y2="1"><stop offset=".08" stop-color="#101a30" stop-opacity=".12"/><stop offset=".75" stop-color="#101a30" stop-opacity=".62"/></linearGradient>
-      </defs>
-      <g clip-path="url(#cloth)">
-        ${squares}
-        <rect width="1240" height="720" x="-20" fill="url(#night)"/>
-        <g class="yours"></g>
-        <path d="${EDGE}" fill="none" stroke="#101a30" stroke-width="96" opacity=".28"/>
-        <path d="${EDGE}" fill="none" stroke="${KHADI}" stroke-width="84"/>
-        <path d="${EDGE}" transform="translate(0 32)" fill="none" stroke="${MADDER}" stroke-width="3.4" stroke-dasharray="12 9" stroke-linecap="round"/>
-        <path d="${EDGE}" transform="translate(0 10)" fill="none" stroke="${INDIGO}" stroke-width="2.4" stroke-dasharray="2 9" stroke-linecap="round" opacity=".6"/>
-      </g>
-    </svg>`;
-}
-
-/* Your own patches */
+// Patches get smaller as the quilt fills up, down to what a finger can still touch.
+const SIZES = [104, 88, 76, 64, 54, 46];
 
 /**
- * The squares for your patches, in the order in which they fill up. It starts
- * next to the round button, where you can see them while you talk to him.
+ * The squares for this many patches, from the middle outwards, in pixels.
+ * All of them have the same size, the biggest one that leaves room for every patch.
  */
-export function places(width, height) {
-  // The quilt covers the lower half of the screen.
-  const scale = Math.max(width / WIDTH, (height / 2 + OVERHANG) / HEIGHT);
-  const button = { y: 137 / scale, radius: 80 / scale };
+export function squares(count, width, height) {
+  const room = { wide: Math.min(width - 24, 900), tall: height - HEM - FOOT };
+  const fits = (size) => ({ size, cols: Math.floor(room.wide / size), rows: Math.max(1, Math.floor(room.tall / size)) });
+  const grids = SIZES.map(fits);
+  const { size, cols, rows } = grids.find((grid) => grid.cols * grid.rows >= count) ?? grids.at(-1);
+  const left = (width - cols * size) / 2;
+  const top = HEM + (room.tall - rows * size) / 2;
 
   const found = [];
-  for (let row = 0; row < ROWS; row += 1) {
-    for (let col = 0; col < COLS; col += 1) {
-      const square = squareAt(col, row);
-      const aside = square.x + 50 - WIDTH / 2;
-      if (Math.abs(aside) + 50 > width / scale / 2 || square.y + 100 > height / scale / 2) continue;
-      const away = Math.hypot(aside, square.y + 50 - button.y);
-      // His hands lie on the first row, and the button covers what is behind it.
-      const covered = row === 0 || away < button.radius + 35;
-      found.push({ ...square, away: covered ? away + WIDTH : away });
+  for (let row = 0; row < rows; row += 1) {
+    for (let col = 0; col < cols; col += 1) {
+      const away = Math.hypot(col - (cols - 1) / 2, row - (rows - 1) / 2);
+      found.push({ x: left + col * size, y: top + row * size, size, away, look: LOOKS[(col * 5 + row * 3) % LOOKS.length] });
     }
   }
   return found.sort((a, b) => a.away - b.away);
 }
 
-/** A round piece of cloth with a wavy rim, and the first letter of the page. */
-function badge(letter, piece, thread) {
-  const size = [...letter].length > 2 ? 30 : 37;
+/** The upper edge of the quilt: over Aryan it lies a little higher than at the sides. */
+const edge = (width, low) => `M-20 ${low}C${width * 0.22} ${low} ${width * 0.35} 0 ${width / 2} 0S${width * 0.78} ${low} ${width + 20} ${low}`;
+
+/** A printed piece of cloth with the first letter of the page. */
+function cloth([colour, print], letter) {
+  const latin = /\p{Script=Latin}/u.test(letter);
+  const size = latin ? 64 : [...letter].length > 2 ? 46 : 58;
   return `
-    <g transform="translate(50 50)">
-      <g fill="${piece}">${many(12, (i) => `<circle cy="-28" r="8.6" transform="rotate(${i * 30})"/>`)}<circle r="30"/></g>
-      <circle r="28.5" fill="none" stroke="${thread}" stroke-width="1.8" stroke-dasharray="4 3.46" stroke-linecap="round" opacity=".75"/>
-      <text y="2" fill="${thread}" font-size="${size}" text-anchor="middle" dominant-baseline="central">${letter}</text>
-    </g>`;
+    <rect width="100" height="100" fill="${colour}"/>
+    <g fill="${THREAD}" stroke="${THREAD}" stroke-linecap="round" opacity="0.16">${print}</g>
+    <text class="${latin ? 'latin' : 'indian'}" x="50" y="54" fill="${THREAD}" stroke="${THREAD}" font-size="${size}" text-anchor="middle" dominant-baseline="central">${letter}</text>`;
 }
 
+const STITCHES = `<rect x="6" y="6" width="88" height="88" rx="3" fill="none" stroke="${THREAD}" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.8"/>`;
+
 /** Six stitches on each side, one after the other, and the needle that makes them. */
-const sewing = (thread) => `
-  <g fill="none" stroke="${thread}" stroke-width="2.8" stroke-linecap="round">
-    ${many(24, (i) => `<path class="stitch" style="--nth:${i}" d="M${8.5 + (i % 6) * 15} 5h8" transform="rotate(${Math.floor(i / 6) * 90} 50 50)"/>`)}
+const SEWING = `
+  <g fill="none" stroke="${THREAD}" stroke-width="2.6" stroke-linecap="round">
+    ${many(24, (i) => `<path class="stitch" style="--nth:${i}" d="M${8.5 + (i % 6) * 15} 6h8" transform="rotate(${Math.floor(i / 6) * 90} 50 50)"/>`)}
   </g>
   <g class="needle" fill="none" stroke-linecap="round">
-    <path d="M-4 1Q-20 18-38 6" stroke="${thread}" stroke-width="1.8"/>
-    <path d="M-4 1L38-7" stroke="#101a30" stroke-width="7" opacity=".45"/>
+    <path d="M-4 1Q-20 18-38 6" stroke="${MADDER}" stroke-width="1.8"/>
+    <path d="M-4 1L38-7" stroke="#2b1f22" stroke-width="7" opacity="0.35"/>
     <path d="M-4 1L38-7" stroke="#f4f7fb" stroke-width="4"/>
   </g>`;
 
+/** Puts every patch on a square. When all squares are taken, a new patch goes over the oldest one. */
+function layOut(patches) {
+  const places = squares(patches.length, innerWidth, innerHeight * 0.6);
+  const first = Math.max(0, patches.length - places.length);
+  const yours = patches.slice(first).map(({ letter }, i) => ({ letter, nth: first + i, ...places[(first + i) % places.length] }));
+  return { yours, corner: places[0] };
+}
+
 /**
- * Puts your patches on the quilt. If he is sewing, the newest one is sewn on
- * while you watch, and the promise resolves when that is done.
+ * Draws the quilt with your patches on it. If he is sewing, the newest one is
+ * sewn on while you watch, and the promise resolves when that is done.
  */
-export async function showPatches(element, patches, isSewing = false) {
-  const squares = places(innerWidth, innerHeight);
-  // When every square is taken, a new patch goes over the oldest one.
-  const first = Math.max(0, patches.length - squares.length);
-  element.querySelector('.yours').innerHTML = patches
-    .slice(first)
-    .map(({ letter }, i) => {
-      const { x, y, look } = squares[(first + i) % squares.length];
-      const plain = look[0] === KHADI;
-      const thread = plain ? MADDER : '#fff4dc';
-      const fresh = isSewing && first + i === patches.length - 1;
-      // A fresh patch comes out of his hands.
-      const from = fresh ? ` class="fresh" style="--x:${WIDTH / 2 - x - 50}px;--y:${-y}px"` : '';
-      return `
-        <g transform="translate(${x} ${y})"><g${from}>
-          ${cloth(look)}
-          ${plain ? badge(letter, INDIGO, KHADI) : badge(letter, KHADI, MADDER)}
-          ${fresh ? sewing(thread) : stitches(thread, 1)}
-        </g></g>`;
-    })
-    .join('');
+export async function drawQuilt(element, patches, isSewing = false) {
+  // It is as long as the screen, so that it never ends while it slides up or down.
+  const [width, height] = [innerWidth, innerHeight];
+  const { yours, corner } = layOut(patches);
+  const { x: left, y: top, size } = corner;
+  const low = Math.min(16 + width * 0.02, 40);
+  const seams = many(Math.ceil(height / size) + 1, (i) => `M0 ${(top % size) + i * size}H${width}`)
+    + many(Math.ceil(width / size) + 1, (i) => `M${(left % size) + i * size} 0V${height}`);
+
+  const sewn = yours.map(({ letter, nth, x, y, look }) => {
+    const fresh = isSewing && nth === patches.length - 1;
+    // A fresh patch comes out of his hands.
+    const from = fresh ? ` class="fresh" style="--x:${((width / 2 - x) * 100) / size - 50}px;--y:${(-y * 100) / size}px"` : '';
+    return `
+      <g data-nth="${nth}" role="button" tabindex="0" transform="translate(${x} ${y}) scale(${size / 100})">
+        <g${from}><g clip-path="url(#square)">${cloth(look, letter)}</g>${fresh ? SEWING : STITCHES}</g>
+      </g>`;
+  });
+
+  element.innerHTML = `
+    <svg width="${width}" height="${height}">
+      <defs>
+        <clipPath id="cloth"><path d="${edge(width, low)}V${height}H-20Z"/></clipPath>
+        <clipPath id="square"><path d="M0 0H100V100H0Z"/></clipPath>
+      </defs>
+      <g clip-path="url(#cloth)">
+        <rect class="cloth" width="${width}" height="${height}"/>
+        <path class="seams" d="${seams}" fill="none" stroke="${SEAM}" stroke-width="1.4" stroke-dasharray="5 5" stroke-linecap="round"/>
+        <path class="hem" d="${edge(width, low)}" transform="translate(0 14)" fill="none" stroke="${MADDER}" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+        <g class="yours">${sewn.join('')}</g>
+      </g>
+    </svg>`;
+  element.querySelectorAll('[data-nth]').forEach((patch) => patch.setAttribute('aria-label', titleOf(patches[patch.dataset.nth])));
   await Promise.allSettled(element.getAnimations({ subtree: true }).map(({ finished }) => finished));
 }
+
+/** The newest patches, small, for the first screen. */
+export const newest = (patches, most) =>
+  layOut(patches)
+    .yours.slice(-most)
+    .map(({ letter, look }) => `<svg viewBox="0 0 100 100" aria-hidden="true">${cloth(look, letter)}${STITCHES}</svg>`)
+    .join('');

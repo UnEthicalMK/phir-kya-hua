@@ -1,14 +1,14 @@
-// The reader has taken a photo of the page.
+// The reader has added a photo or a screenshot of the page.
 //
 // POST a form with `photo`, a JPEG of one page or of two facing pages. Returns
-// the paragraphs, where each one is in the photo, and the names on the page.
+// the paragraphs, where each one is in the picture, and the names on the page.
 
 import { chat, readPhoto } from '../lib/sarvam.js';
 import { toParagraphs } from '../lib/page.js';
 import { allow } from '../lib/limits.js';
 import { badRequest, failed, tooMany } from '../lib/trouble.js';
 
-const MOST_PHOTO = 4_000_000; // Vercel takes 4.5 MB at most, and the browser shrinks photos to about 1 MB
+const MOST_PHOTO = 4_000_000; // Vercel takes 4.5 MB at most, and the browser shrinks pictures to about 1 MB
 const MOST_TEXT = 12_000;
 const LEAST_TEXT = 120; // less than this is a cover, a wall or a blur, not a page
 

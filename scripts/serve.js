@@ -30,7 +30,7 @@ const TYPES = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
 };
-const FUNCTIONS = new Set(['page', 'tell', 'speak', 'tomorrow', 'remind', 'calendar']);
+const FUNCTIONS = new Set(['page', 'tell', 'speak', 'tomorrow', 'wonder', 'remind', 'calendar']);
 
 async function runFunction(name, incoming, outgoing, url) {
   const handlers = await import(`../api/${name}.js`);

@@ -1,7 +1,8 @@
 {
   "name": "phir-kya-hua",
-  "version": "0.5.0",
-  "description": "Read a page, close the book, and tell the story to Aryan, who always asks: phir kya hua?",
+  "version": "0.9.0",
+  "description": "Read a page, close the book, and tell Aryan about it. He always asks: phir kya hua?",
+  "homepage": "https://phir-kya-hua.vercel.app",
   "type": "module",
   "private": true,
   "engines": { "node": ">=20.12" },

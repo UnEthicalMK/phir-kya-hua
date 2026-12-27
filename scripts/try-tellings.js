@@ -1,9 +1,11 @@
-// Tells Aryan the stories in tests/tellings.json and prints how often he
+// Tells Aryan the pages in tests/tellings.json and prints how often he
 // doubts a right telling or misses a wrong one. It calls Sarvam for real.
 //
 //   npm run tellings            24 tellings, the way people talk
 //   npm run tellings first      50 plain ones
 //   npm run tellings fresh      30 plain ones of other pages
+//   npm run tellings ideas      8 about a page of philosophy
+//   npm run tellings short      24 of one sentence each
 //   npm run tellings answers    10 short answers to his own questions
 //   npm run tellings written    48 tellings in the 12 languages he cannot speak
 //   npm run tellings reminders  56 answers about something he has forgotten
@@ -23,7 +25,7 @@ try {
 const [set = 'talk', only] = process.argv.slice(2);
 const all = JSON.parse(await readFile(new URL('../tests/tellings.json', import.meta.url), 'utf8'));
 const chosen = all[set].filter(({ page }) => !only || page === only);
-const pages = Object.fromEntries([...all.first, ...all.fresh].map(({ page, paragraphs }) => [page, paragraphs]));
+const pages = Object.fromEntries([...all.first, ...all.fresh, ...all.ideas].map(({ page, paragraphs }) => [page, paragraphs]));
 
 /** Runs `work` on every job. Sarvam allows 60 chat calls a minute, so there is a `gap` between two starts. */
 async function runAll(jobs, gap, work) {

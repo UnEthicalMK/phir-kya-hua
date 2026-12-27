@@ -1,16 +1,18 @@
-// One night with Aryan: read a page, close it, tell him the story, and look
-// again at the one bit that got mixed up. When he falls asleep, the page becomes
-// a patch in his quilt. The next evening he has forgotten that bit, and you
-// remind him.
+// One night with Aryan: read a page, close it, tell him about it, and look again
+// at the one bit that got mixed up. When he falls asleep, the page becomes a
+// patch in his quilt, and the patch keeps your words. In his sleep he still asks
+// one thing that only the next page can answer. The next evening he has forgotten
+// the bit that you mixed up, and you remind him.
 
 import { drawChild } from './child.js';
 import { LANGUAGES, nameOf, OWN_NAMES, UNDERSTOOD, WRITTEN_ONLY } from './languages.js';
 import { LINES } from './lines.js';
 import { dueToday, keep, settle } from './memory.js';
-import { IDGAH } from './pages.js';
-import { allPatches, sewOn } from './patches.js';
+import { SAMPLES } from './pages.js';
+import { allPatches, sewOn, titleOf } from './patches.js';
 import { layOutPhoto, shrink } from './photo.js';
-import { drawQuilt, showPatches } from './quilt.js';
+import { post } from './post.js';
+import { drawQuilt, newest } from './quilt.js';
 import { LONGEST, Recorder } from './recorder.js';
 import { recall, remember } from './store.js';
 import { Voice } from './voice.js';
@@ -25,10 +27,11 @@ const SHORT = { seconds: 4, words: 4 };
 
 const TROUBLE = {
   no_mic: 'Aryan can’t hear you. Allow the microphone for this page, or type to him.',
-  no_answer: 'The line to Aryan broke. Check your internet, then tell him again.',
-  no_photo: 'That photo did not open. Try another one.',
+  no_answer: 'The line to Aryan broke. Check your internet, then try again.',
+  no_photo: 'That is not a picture he can open. Try a JPG, a PNG or a screenshot.',
+  no_room: 'The camera closed this page. Take the photo first, then add it here.',
   no_sound: 'Aryan could not hear that. Please tell him again.',
-  no_page: 'That page is too long for one night. Take a photo of one or two pages.',
+  no_page: 'That is too much for one night. One or two pages are enough.',
   too_many: 'Aryan needs a rest. Come back in an hour.',
   no_credit: 'Aryan has used up his Sarvam credit for now.',
   no_key: 'Aryan’s Sarvam key is missing or no longer works.',
@@ -40,11 +43,9 @@ const child = drawChild($('behind'), $('hands'));
 const voice = new Voice((loudness) => child.mouth(loudness));
 const recorder = new Recorder();
 recorder.plain = Boolean(recall('plain'));
-drawQuilt($('quilt'));
-showPatches($('quilt'), allPatches());
 $('sky').insertAdjacentHTML(
   'beforeend',
-  Array.from({ length: 46 }, () => {
+  Array.from({ length: 26 }, () => {
     const [x, y, size, delay] = [100, 100, 2, 9].map((most) => (Math.random() * most).toFixed(1));
     return `<i class="star" style="left:${x}%;top:${y}%;--size:${1 + Number(size)}px;animation-delay:-${delay}s"></i>`;
   }).join(''),
@@ -69,11 +70,46 @@ function scene(name) {
   document.body.dataset.scene = name;
   $('home').hidden = name !== 'home';
   $('talk').hidden = name !== 'talk';
-  $('sewn').hidden = name !== 'sew';
+  $('caption').hidden = name !== 'sew' && name !== 'quilt';
   $('end').hidden = name !== 'end';
+  $('story').hidden = name !== 'story';
   $('book').hidden = name !== 'read' && name !== 'look';
   $('leave').hidden = ['home', 'sew', 'end'].includes(name);
+  $('quilt').inert = name !== 'quilt';
+  keepWay();
   fit();
+  keepLight();
+}
+
+// The back button of a phone leads to the first screen, and not out of the app.
+// For the browser, every other scene is one step away from it, and a page that
+// he remembers is one step further.
+const STEPS = { home: 0, story: 2 };
+const stepsAway = () => STEPS[document.body.dataset.scene] ?? 1;
+function keepWay() {
+  const more = stepsAway() - (history.state ?? 0);
+  if (more > 0) history.pushState(stepsAway(), '');
+  else if (more < 0) history.go(more);
+}
+window.onpopstate = ({ state }) => {
+  const steps = state ?? 0;
+  // When a button has led back, the screen is there already.
+  if (steps >= stepsAway()) return;
+  if (steps) openQuilt();
+  else leave();
+};
+
+// A phone goes dark after half a minute without a touch, and then it stops
+// listening too. So the light stays on while you read, or talk to him.
+let light = null;
+async function keepLight() {
+  if (!document.hidden && ['read', 'look', 'talk'].includes(document.body.dataset.scene)) {
+    light ??= navigator.wakeLock?.request('screen').catch(() => null);
+    return;
+  }
+  const on = light;
+  light = null;
+  (await on)?.release();
 }
 
 function bubble(says, means = '', lang = 'en-IN') {
@@ -84,20 +120,28 @@ function bubble(says, means = '', lang = 'en-IN') {
   fit();
 }
 
-/** On a small screen, a line that would not fit above him gets smaller letters. */
+/** On a small screen, a line that would not fit above him gets smaller letters. If they get too small, the translation goes. */
 function fit() {
-  const says = $('says');
+  const [says, means] = [$('says'), $('means')];
   says.style.fontSize = '';
-  const crowded = () => $('bubble').getBoundingClientRect().top < 6 || covers($('leave')) || says.scrollWidth > says.clientWidth;
-  for (let size = parseFloat(getComputedStyle(says).fontSize); size > 11 && crowded(); size -= 1) {
-    says.style.fontSize = `${size - 1}px`;
+  means.hidden = false;
+  const crowded = () => $('bubble').getBoundingClientRect().top < 6 || touch($('bubble'), $('leave'), 4) || says.scrollWidth > says.clientWidth;
+  let size = parseFloat(getComputedStyle(says).fontSize);
+  while (size > 11 && crowded()) {
+    if (size < 16 && !means.hidden) {
+      means.hidden = true;
+    } else {
+      size -= 1;
+      says.style.fontSize = `${size}px`;
+    }
   }
-  $('title').classList.toggle('covered', covers($('title')));
+  $('title').classList.toggle('covered', touch($('bubble'), $('title'), 2));
+  $('moon').classList.toggle('covered', touch($('bubble'), $('moon')) || touch($('leave'), $('moon')));
 }
-function covers(element) {
-  const bubble = $('bubble').getBoundingClientRect();
-  const { left, right, bottom } = element.getBoundingClientRect();
-  return bubble.top < bottom - 10 && bubble.right > left && bubble.left < right;
+/** Round corners and the space around letters make up for a small `overlap`. */
+function touch(first, second, overlap = 10) {
+  const [one, other] = [first, second].map((element) => element.getBoundingClientRect());
+  return one.top < other.bottom - overlap && other.top < one.bottom - overlap && one.right > other.left && one.left < other.right;
 }
 addEventListener('resize', fit);
 document.fonts.addEventListener('loadingdone', fit);
@@ -110,6 +154,7 @@ function talkState(state, hint) {
   $('hint').textContent = hint;
   $('words').placeholder = hint.replace(/^Tap and (.)/, (_, letter) => letter.toUpperCase());
   $('send').textContent = state === 'busy' ? hint : 'Tell him';
+  $('resend').hidden = !waiting || !night?.unheard;
   $('way').hidden = !waiting;
   $('enough').hidden = !waiting || !night?.turns;
   if (waiting) {
@@ -155,6 +200,9 @@ $('lang').value = recall('picked') ?? '';
 
 /* What Aryan says */
 
+/** The first time he says who he is. After that he asks what he always asks. */
+const greeting = () => fixed(allPatches().length ? 'ask_next' : 'hello');
+
 /** One of his fixed lines. If he cannot speak your language, he says it in Hindi. */
 function fixed(name, lang = night.lang) {
   const line = LINES[name];
@@ -170,13 +218,13 @@ function fixed(name, lang = night.lang) {
 /** Fetches the sound of these lines ahead of time. If that fails, say() tries again. */
 const prepare = (...lines) => lines.forEach((line) => voice.load(line.voice).catch(() => {}));
 
-/** Shows a line and says it. Returns false if the reader has moved on meanwhile. */
+/** Shows a line and says it, softly if he is dreaming. Returns false if the reader has moved on meanwhile. */
 async function say(line, mood) {
   const mine = step;
   child.mood(mood);
   bubble(line.says, line.means, line.lang);
   try {
-    await voice.play(line.voice);
+    await voice.play(line.voice, mood === 'dreaming' ? 0.5 : 1);
   } catch (error) {
     // The words are on the screen, so the night can go on without the sound.
     console.warn(error);
@@ -186,7 +234,10 @@ async function say(line, mood) {
 
 /* Starting a night */
 
-/** The language you picked for him. Otherwise the one you spoke last time, or the first Indian one of your browser. */
+/** The language you picked for him. Otherwise the one you spoke last time, or that of your browser. */
+const yourLang = () => $('lang').value || recall('lang') || navigator.language;
+
+/** The same, but if you have not said anything yet, he prefers an Indian language. */
 function favouriteLang() {
   const known = (lang) => UNDERSTOOD.includes(lang);
   const last = $('lang').value || recall('lang');
@@ -198,20 +249,26 @@ function favouriteLang() {
 /** `reminding` is the bit he has forgotten since another night, if that is what this is about. */
 function newNight(page, lang, { spoken = $('lang').value || null, question = null, reminding = null } = {}) {
   // `told` takes turns: what he asked, what you said, what he asked, ...
-  night = { page, lang, spoken, question, reminding, told: [], turns: 0, lookBack: null, lookingBack: false };
+  night = { page, lang, spoken, question, reminding, told: [], turns: 0, lookBack: null, lookingBack: false, unheard: null };
   $('heard').hidden = true;
   $('words').value = '';
 }
 
 function startNight(page, lang) {
   newNight(page, lang);
-  prepare(fixed('hello'), fixed('thinking'));
+  prepare(greeting(), fixed('thinking'));
 }
 
-function openSample(lang) {
+/** Opens one of our own pages. They come in Hindi and in English. */
+function openSample(name, lang = code(yourLang()) === 'hi' ? 'hi-IN' : 'en-IN') {
   newStep();
-  startNight(Promise.resolve(IDGAH[lang]), $('lang').value || lang);
-  openBook(IDGAH[lang]);
+  const page = { ...SAMPLES[name][lang], lang: code(lang) };
+  startNight(Promise.resolve(page), $('lang').value || lang);
+  openBook(page);
+
+  const [other, label] = lang === 'hi-IN' ? ['en-IN', 'Read it in English'] : ['hi-IN', 'हिन्दी में पढ़ें'];
+  const change = { className: 'link', type: 'button', lang: code(other), textContent: label, onclick: () => openSample(name, other) };
+  $('leaf').querySelector('.credit').after(Object.assign(document.createElement('button'), change));
   say(fixed('read_first'), 'happy').then((still) => still && child.mood('waiting'));
 }
 
@@ -241,18 +298,8 @@ async function openPhoto(file) {
 async function readPhoto(photo) {
   const form = new FormData();
   form.append('photo', photo.file);
-  const answer = await post('/api/page', form);
+  const answer = await post('/api/page', form, 70);
   return { ...photo, ...answer };
-}
-
-async function post(address, form) {
-  try {
-    const response = await fetch(address, { method: 'POST', body: form });
-    return await response.json();
-  } catch (error) {
-    console.warn(error);
-    return { trouble: 'no_answer' };
-  }
 }
 
 /* The page */
@@ -274,8 +321,8 @@ function openBook(page, lit = -1) {
   );
   $('leaf').lang = page.lang ?? '';
   $('leaf').replaceChildren(title, credit, ...paragraphs);
-  $('leaf').scrollTop = 0;
-  paragraphs[lit]?.scrollIntoView({ block: 'center' });
+  // The paragraph to read again comes close to the top, so that even a long one can be read from its first line.
+  $('leaf').scrollTop = (paragraphs[lit]?.offsetTop ?? 0) - 44;
 }
 
 function closeBook() {
@@ -285,8 +332,8 @@ function closeBook() {
     talkState('waiting', 'Tap and tell him that bit');
     ask(night.lookBack.line);
   } else {
-    talkState('waiting', 'Tap and tell him the story');
-    say(fixed('hello'), 'happy').then((still) => still && child.mood('waiting'));
+    talkState('waiting', 'Tap and tell him what you read');
+    say(greeting(), 'happy').then((still) => still && child.mood('waiting'));
   }
   $(typing() ? 'words' : 'button').focus({ preventScroll: true });
 }
@@ -301,6 +348,7 @@ function ask(line) {
 
 async function startRecording() {
   const mine = newStep();
+  night.unheard = null;
   sew(0);
   child.mood('listening');
   // The browser may be asking for the microphone now. A second tap must not start twice.
@@ -332,8 +380,9 @@ async function startRecording() {
 
 async function stopRecording() {
   listening = false;
+  const recording = await recorder.stop();
   $('button').style.removeProperty('--loud');
-  return recorder.stop();
+  return recording;
 }
 
 async function finishTelling() {
@@ -346,6 +395,7 @@ async function finishTelling() {
 /** He takes in what you said or typed, thinks about it, and reacts. */
 async function takeIn(telling) {
   const mine = newStep();
+  night.unheard = null;
   talkState('busy', 'Aryan is thinking');
   const answer = tell(telling);
 
@@ -361,7 +411,10 @@ async function takeIn(telling) {
   });
   await hum;
   const result = await answer;
-  if (mine === step) react(result);
+  if (mine !== step) return;
+  // What you typed is still in the box. What you said is kept here, so that you need not say it twice.
+  if (result.trouble === 'no_answer' && telling.sound) night.unheard = telling;
+  react(result);
 }
 
 async function tell({ sound, seconds, typed }) {
@@ -403,12 +456,12 @@ function pageForm({ paragraphs, names }) {
 
 /* How he takes it */
 
-/** The story has been told, or he has listened for long enough. */
+/** You have told him the page, or he has listened for long enough. */
 const isOver = ({ doing, ended }, turns) => doing === 'done' || turns >= TURNS || (ended && turns > 1);
 
 async function react(result) {
   const { trouble, heard, spoken, lang, doing, clashes, look, next, took } = result;
-  const again = () => talkState('waiting', night.question ? 'Tap and answer him' : 'Tap and tell him the story');
+  const again = () => talkState('waiting', night.question ? 'Tap and answer him' : 'Tap and tell him what you read');
   if (trouble) {
     again();
     explain(trouble);
@@ -489,34 +542,58 @@ async function lookAgain({ why, para, line, about }) {
 
 /* The end of the night */
 
+const READ_ON = 'Read on, and tell him tomorrow.';
+
 async function goToSleep() {
   const tonight = night;
   const { page: coming, lookBack, told } = night;
   const page = await coming;
   night.forgotten = forgetByTomorrow(night);
+  const wonder = wonderAsleep(night);
   const lastWords = say(fixed('sleepy'), 'sleepy').then((still) => still && child.mood('asleep'));
 
   if (told.length) {
-    const patches = sewOn(page);
-    $('sewn').textContent =
+    const patches = sewOn(page, night);
+    $('caption').textContent =
       patches.length > 1 ? `Your page is patch ${patches.length} in his quilt` : 'Your page is now a patch in his quilt';
     scene('sew');
-    await Promise.all([showPatches($('quilt'), patches, true), lastWords]);
+    await Promise.all([drawQuilt($('quilt'), patches, true), lastWords]);
     if (night !== tonight) return;
   }
   endCard({
-    recap: lookBack ? 'One bit sent you back to the page:' : 'He fell asleep listening to your story.',
+    recap: lookBack ? 'One bit sent you back to the page:' : 'He is still asking in his sleep.',
     kept: lookBack && page.paragraphs[lookBack.para],
-    later: 'By tomorrow he will forget a bit.',
+    later: lookBack ? 'By tomorrow he will forget it.' : READ_ON,
     more: 'Read another page',
     days: 1,
     skip: true,
   });
+  const mine = step;
+  Promise.all([wonder, lastWords]).then(async ([line]) => {
+    if (mine === step && (await say(line, 'dreaming'))) child.mood('asleep');
+  });
 
   if ((await tonight.forgotten) || night !== tonight) return;
-  $('later').textContent = '';
-  $('calendar').hidden = true;
+  $('later').textContent = READ_ON;
   $('skip').hidden = true;
+}
+
+/** What he asks in his sleep. He still wants to know it when you come back. */
+async function wonderAsleep({ told, lang, spoken }) {
+  if (!told.length) return fixed('ask_next', lang);
+  const form = new FormData();
+  form.append('earlier', JSON.stringify(told));
+  form.append('lang', lang);
+  form.append('spoken', spoken);
+  const { line = null } = await post('/api/wonder', form);
+  remember('wonder', line);
+  return line ?? fixed('ask_next', lang);
+}
+
+/** What he still wants to know, or null if it is not in this language. */
+function wonderIn(lang) {
+  const line = recall('wonder');
+  return line?.lang === lang ? line : null;
 }
 
 /** `days` until he asks about it again, or null if he will not. */
@@ -537,15 +614,23 @@ function endCard({ recap, kept, later, more, days, skip = false }) {
   $('skip').hidden = !skip;
 }
 
-/** On the first screen he asks the question he is known for, or he has forgotten something. */
+/** On the first screen he has forgotten something, or still wants to know something, or asks what he always asks. */
 function greet() {
   const bit = dueToday();
-  const line = bit ? fixed('forgot_bit', $('lang').value || bit.line.lang) : fixed('ask_next', favouriteLang());
+  const lang = favouriteLang();
+  const wonder = wonderIn(lang);
+  const line = bit ? fixed('forgot_bit', $('lang').value || bit.line.lang) : (wonder ?? fixed('ask_next', lang));
   child.mood(bit ? 'confused' : 'waiting');
   bubble(line.says, line.means, line.lang);
-  $('bubble').classList.toggle('big', !bit);
+  $('bubble').classList.toggle('big', !bit && !wonder);
   fit();
   return line;
+}
+
+async function leave() {
+  newStep();
+  if (listening) await stopRecording();
+  goHome();
 }
 
 function goHome() {
@@ -553,12 +638,57 @@ function goHome() {
   scene('home');
   const bit = dueToday();
   $('home').classList.toggle('due', Boolean(bit));
-  const { length } = allPatches();
-  if (length) $('note').textContent = `${length} ${length > 1 ? 'pages' : 'page'} sewn into his quilt so far.`;
-  $('remind').onclick = () => remindHim(bit);
+  const told = showPatches();
   $('again').hidden = !bit;
-  $('welcome').hidden = Boolean(bit);
+  $('onward').hidden = Boolean(bit) || !told;
+  $('welcome').hidden = Boolean(bit) || told > 0;
+  $('remind').onclick = () => remindHim(bit);
+  $('see').hidden = !told;
   greet();
+}
+
+/* His quilt */
+
+function showPatches() {
+  const patches = allPatches();
+  drawQuilt($('quilt'), patches);
+  $('newest').innerHTML = newest(patches, 5);
+  return patches.length;
+}
+
+function openQuilt() {
+  newStep();
+  bubble('');
+  child.mood('happy');
+  $('caption').textContent = 'Touch a patch to read what you told him';
+  scene('quilt');
+}
+
+/** He remembers this page, the way you told it. */
+function openPatch(patch) {
+  newStep();
+  // The patches of the first versions kept only a letter.
+  const { told = [], spoken, lang, day } = patch;
+  $('which').textContent = titleOf(patch);
+  $('when').textContent = day
+    ? `You told him on ${new Date(day).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`
+    : 'You told him this one before he kept your words.';
+  $('told').replaceChildren(
+    ...told.map((words, i) => {
+      const [className, tongue] = i % 2 ? ['you', spoken] : ['him', lang];
+      const line = { className, dir: 'auto', lang: code(tongue ?? ''), textContent: words };
+      return Object.assign(document.createElement('p'), line);
+    }),
+  );
+  scene('story');
+  $('told').scrollTop = 0;
+  $('back').focus({ preventScroll: true });
+  say(fixed('remembered', favouriteLang()), 'happy').then((still) => still && child.mood('waiting'));
+}
+
+function touchPatch({ target }) {
+  const patch = target.closest('[data-nth]');
+  if (patch) openPatch(allPatches()[patch.dataset.nth]);
 }
 
 /* The next evening */
@@ -639,7 +769,7 @@ async function takeReminder(took) {
     days,
   });
   const line = remembered ? 'remembered' : right ? 'understood' : 'oh_really';
-  if (await say(fixed(line), 'happy')) say(fixed('ask_next'), 'waiting');
+  if (await say(fixed(line), 'happy')) say(wonderIn(night.lang) ?? fixed('ask_next'), 'waiting');
 }
 
 /* Taps */
@@ -652,17 +782,54 @@ $('lang').onchange = ({ target }) => {
 document.querySelectorAll('[data-sample]').forEach((button) => {
   button.onclick = () => openSample(button.dataset.sample);
 });
-$('photo').onclick = () => voice.unlock();
+
+// If only pictures will do, Chrome on newer Android phones opens the gallery and
+// leaves out the camera. One more type, even one that does not exist, brings it back.
+if (navigator.userAgent.includes('Android')) $('photo').accept += ',android/camera';
+
+// While you take the photo, a phone with little memory may close this page. Then
+// `adding` is still there when the page opens again, and he tells you what to do.
+$('photo').onclick = () => {
+  voice.unlock();
+  remember('adding', Date.now());
+};
+$('photo').oncancel = () => remember('adding', null);
 $('photo').onchange = ({ target }) => {
+  remember('adding', null);
   const [file] = target.files;
   target.value = '';
   if (file) openPhoto(file);
 };
+
+// On a computer, the picture can also be pasted or dropped on the first screen.
+const atHome = () => document.body.dataset.scene === 'home';
+const pictureIn = ({ files }) => [...files].find(({ type }) => type.startsWith('image/'));
+const isDragged = ({ dataTransfer }) => dataTransfer.types.includes('Files');
+const showDrop = (isOver) => document.body.classList.toggle('dropping', isOver);
+document.onpaste = ({ clipboardData }) => {
+  const picture = pictureIn(clipboardData);
+  if (picture && atHome()) openPhoto(picture);
+};
+document.ondragover = (event) => {
+  if (!isDragged(event)) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = atHome() ? 'copy' : 'none';
+  showDrop(atHome());
+};
+document.ondragleave = () => showDrop(false);
+document.ondrop = (event) => {
+  if (!isDragged(event)) return;
+  event.preventDefault();
+  showDrop(false);
+  if (atHome()) openPhoto(pictureIn(event.dataTransfer));
+};
+
 $('close').onclick = () => {
   newStep();
   closeBook();
 };
 $('button').onclick = () => (listening ? finishTelling() : startRecording());
+$('resend').onclick = () => takeIn(night.unheard);
 $('typing').onsubmit = (event) => {
   event.preventDefault();
   const typed = $('words').value.trim();
@@ -672,7 +839,7 @@ $('words').onkeydown = (event) => {
   // While a word is still being composed, Enter belongs to the keyboard.
   if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
   event.preventDefault();
-  $('typing').requestSubmit();
+  $('send').click();
 };
 $('way').onclick = () => {
   talkBy(typing() ? 'talk' : 'type');
@@ -683,18 +850,25 @@ $('enough').onclick = () => {
   goToSleep();
 };
 $('skip').onclick = skipToTomorrow;
-$('more').onclick = $('leave').onclick = async () => {
-  newStep();
-  if (listening) await stopRecording();
-  goHome();
+$('see').onclick = $('back').onclick = openQuilt;
+$('quilt').onclick = touchPatch;
+$('quilt').onkeydown = (event) => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  touchPatch(event);
 };
+$('more').onclick = $('leave').onclick = leave;
 
 // Phones keep a page open for days. When you come back to it, he may have forgotten something.
 document.onvisibilitychange = () => {
-  if (!document.hidden && !night) goHome();
+  keepLight();
+  const news = Boolean(dueToday()) !== $('home').classList.contains('due');
+  if (!document.hidden && atHome() && news) goHome();
 };
 
-window.onresize = () => showPatches($('quilt'), allPatches());
+window.onresize = showPatches;
 
 talkBy('talk');
 goHome();
+if (Date.now() - recall('adding') < 10 * 60_000) explain('no_room');
+remember('adding', null);

@@ -43,8 +43,8 @@ export class Voice {
     return this.#speaker().decodeAudioData(await response.arrayBuffer());
   }
 
-  /** Plays a sound to the end. Resolves early if stop() is called. */
-  async play(address) {
+  /** Plays a sound to the end. Resolves early if stop() is called. `volume` goes from 0 to 1. */
+  async play(address, volume = 1) {
     this.stop();
     let stopped = false;
     let finish = () => {};
@@ -61,7 +61,8 @@ export class Voice {
 
     const source = new AudioBufferSourceNode(this.#context, { buffer: sound, playbackRate: SPEED });
     const meter = new AnalyserNode(this.#context, { fftSize: 512 });
-    source.connect(meter).connect(this.#context.destination);
+    const quieter = new GainNode(this.#context, { gain: volume });
+    source.connect(meter).connect(quieter).connect(this.#context.destination);
 
     const wave = new Float32Array(meter.fftSize);
     let watching = 0;
@@ -86,6 +87,7 @@ export class Voice {
     source.stop();
     source.disconnect();
     meter.disconnect();
+    quieter.disconnect();
   }
 
   stop() {
