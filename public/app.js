@@ -157,6 +157,8 @@ function talkState(state, hint) {
   $('resend').hidden = !waiting || !night?.unheard;
   $('way').hidden = !waiting;
   $('enough').hidden = !waiting || !night?.turns;
+  // On the very first night, people read the page easily and then did not know how to begin.
+  $('begin').hidden = !waiting || Boolean(night?.turns) || allPatches().length > 0;
   if (waiting) {
     sew(0);
     if (typing()) $('words').focus({ preventScroll: true });

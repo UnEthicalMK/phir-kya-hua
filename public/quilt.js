@@ -84,6 +84,10 @@ function cloth([colour, print], letter) {
 
 const STITCHES = `<rect x="6" y="6" width="88" height="88" rx="3" fill="none" stroke="${THREAD}" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.8"/>`;
 
+/** One patch as a drawing of its own. `at` says where, if it is part of a bigger one. */
+export const patch = ({ letter, look }, at = '') =>
+  `<svg ${at} viewBox="0 0 100 100" aria-hidden="true">${cloth(look, letter)}${STITCHES}</svg>`;
+
 /** Six stitches on each side, one after the other, and the needle that makes them. */
 const SEWING = `
   <g fill="none" stroke="${THREAD}" stroke-width="2.6" stroke-linecap="round">
@@ -94,6 +98,21 @@ const SEWING = `
     <path d="M-4 1L38-7" stroke="#2b1f22" stroke-width="7" opacity="0.35"/>
     <path d="M-4 1L38-7" stroke="#f4f7fb" stroke-width="4"/>
   </g>`;
+
+/** The whole quilt: its cloth, its hem, the seams between the squares, and what is sewn on them. */
+export function quilt(width, height, { x, y, size }, sewn) {
+  const outline = edge(width, Math.min(16 + width * 0.02, 40));
+  const seams = many(Math.ceil(height / size) + 1, (i) => `M0 ${(y % size) + i * size}H${width}`)
+    + many(Math.ceil(width / size) + 1, (i) => `M${(x % size) + i * size} 0V${height}`);
+  return `
+    <clipPath id="cloth"><path d="${outline}V${height}H-20Z"/></clipPath>
+    <g clip-path="url(#cloth)">
+      <rect class="cloth" width="${width}" height="${height}"/>
+      <path class="seams" d="${seams}" fill="none" stroke="${SEAM}" stroke-width="1.4" stroke-dasharray="5 5" stroke-linecap="round"/>
+      <path class="hem" d="${outline}" transform="translate(0 14)" fill="none" stroke="${MADDER}" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+      <g class="yours">${sewn}</g>
+    </g>`;
+}
 
 /** Puts every patch on a square. When all squares are taken, a new patch goes over the oldest one. */
 function layOut(patches) {
@@ -111,12 +130,8 @@ export async function drawQuilt(element, patches, isSewing = false) {
   // It is as long as the screen, so that it never ends while it slides up or down.
   const [width, height] = [innerWidth, innerHeight];
   const { yours, corner } = layOut(patches);
-  const { x: left, y: top, size } = corner;
-  const low = Math.min(16 + width * 0.02, 40);
-  const seams = many(Math.ceil(height / size) + 1, (i) => `M0 ${(top % size) + i * size}H${width}`)
-    + many(Math.ceil(width / size) + 1, (i) => `M${(left % size) + i * size} 0V${height}`);
 
-  const sewn = yours.map(({ letter, nth, x, y, look }) => {
+  const sewn = yours.map(({ letter, nth, x, y, size, look }) => {
     const fresh = isSewing && nth === patches.length - 1;
     // A fresh patch comes out of his hands.
     const from = fresh ? ` class="fresh" style="--x:${((width / 2 - x) * 100) / size - 50}px;--y:${(-y * 100) / size}px"` : '';
@@ -128,16 +143,8 @@ export async function drawQuilt(element, patches, isSewing = false) {
 
   element.innerHTML = `
     <svg width="${width}" height="${height}">
-      <defs>
-        <clipPath id="cloth"><path d="${edge(width, low)}V${height}H-20Z"/></clipPath>
-        <clipPath id="square"><path d="M0 0H100V100H0Z"/></clipPath>
-      </defs>
-      <g clip-path="url(#cloth)">
-        <rect class="cloth" width="${width}" height="${height}"/>
-        <path class="seams" d="${seams}" fill="none" stroke="${SEAM}" stroke-width="1.4" stroke-dasharray="5 5" stroke-linecap="round"/>
-        <path class="hem" d="${edge(width, low)}" transform="translate(0 14)" fill="none" stroke="${MADDER}" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
-        <g class="yours">${sewn.join('')}</g>
-      </g>
+      <clipPath id="square"><path d="M0 0H100V100H0Z"/></clipPath>
+      ${quilt(width, height, corner, sewn.join(''))}
     </svg>`;
   element.querySelectorAll('[data-nth]').forEach((patch) => patch.setAttribute('aria-label', titleOf(patches[patch.dataset.nth])));
   await Promise.allSettled(element.getAnimations({ subtree: true }).map(({ finished }) => finished));
@@ -147,5 +154,5 @@ export async function drawQuilt(element, patches, isSewing = false) {
 export const newest = (patches, most) =>
   layOut(patches)
     .yours.slice(-most)
-    .map(({ letter, look }) => `<svg viewBox="0 0 100 100" aria-hidden="true">${cloth(look, letter)}${STITCHES}</svg>`)
+    .map((one) => patch(one))
     .join('');

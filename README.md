@@ -1,5 +1,7 @@
 # Phir Kya Hua?
 
+[![Aryan looks over his quilt at night and asks: Phir kya hua?](https://phir-kya-hua.vercel.app/api/picture)](https://phir-kya-hua.vercel.app)
+
 **Read a page. Close the book. Tell Aryan about it.**
 
 [**Tell him one now: phir-kya-hua.vercel.app**](https://phir-kya-hua.vercel.app), on your phone or your laptop. If you have no book beside you, there are two short pages in it: a story and an idea.
@@ -128,8 +130,9 @@ Import the repository in [Vercel](https://vercel.com/new), add `SARVAM_API_KEY` 
 public/    the page itself: Aryan's face, his quilt, the microphone, his voice, his memory
 api/       page.js reads your page, tell.js hears a telling, speak.js speaks a line,
            wonder.js asks one more thing in his sleep, tomorrow.js picks what he
-           forgets, remind.js hears your reminder, calendar.js makes the calendar entry
-lib/       the calls to Sarvam, the check, and what Aryan says
+           forgets, remind.js hears your reminder, calendar.js makes the calendar entry,
+           picture.js draws the picture on top of this page
+lib/       the calls to Sarvam, the check, what Aryan says, and that picture
 scripts/   the local server and the telling test
 tests/     tests, and the tellings
 ```
