@@ -1,20 +1,19 @@
 // One night with Aryan: read a page, close it, tell him about it, and look again
-// at the one bit that got mixed up. When he falls asleep, the page becomes a
-// patch in his quilt, and the patch keeps your words. In his sleep he still asks
-// one thing that only the next page can answer. The next evening he has forgotten
-// the bit that you mixed up, and you remind him.
+// at the one bit that got mixed up. When he falls asleep, the page goes into the
+// list "My pages" with your words. In his sleep he still asks one thing that only
+// the next page can answer. The next evening he has forgotten the bit that you
+// mixed up, and you remind him.
 
 import { drawChild } from './child.js';
 import { LANGUAGES, nameOf, OWN_NAMES, UNDERSTOOD, WRITTEN_ONLY } from './languages.js';
 import { LINES } from './lines.js';
 import { dueToday, keep, settle } from './memory.js';
 import { SAMPLES } from './pages.js';
-import { allPatches, sewOn, titleOf } from './patches.js';
 import { layOutPhoto, shrink } from './photo.js';
 import { post } from './post.js';
-import { drawQuilt, newest } from './quilt.js';
 import { LONGEST, Recorder } from './recorder.js';
 import { recall, remember } from './store.js';
+import { addPage, allPages, titleOf } from './told.js';
 import { Voice } from './voice.js';
 import { WRITTEN } from './written.js';
 
@@ -39,18 +38,10 @@ const TROUBLE = {
 
 const $ = (id) => document.getElementById(id);
 const code = (lang) => lang.split('-')[0];
-const child = drawChild($('behind'), $('hands'));
+const child = drawChild($('face'));
 const voice = new Voice((loudness) => child.mouth(loudness));
 const recorder = new Recorder();
 recorder.plain = Boolean(recall('plain'));
-$('sky').insertAdjacentHTML(
-  'beforeend',
-  Array.from({ length: 26 }, () => {
-    const [x, y, size, delay] = [100, 100, 2, 9].map((most) => (Math.random() * most).toFixed(1));
-    return `<i class="star" style="left:${x}%;top:${y}%;--size:${1 + Number(size)}px;animation-delay:-${delay}s"></i>`;
-  }).join(''),
-);
-
 let night = null;
 let listening = false;
 
@@ -66,18 +57,15 @@ function newStep() {
 
 /* What the screen shows */
 
+const SCENES = { home: 'home', talk: 'talk', read: 'book', look: 'book', end: 'end', pages: 'pages', story: 'story' };
+
 function scene(name) {
   document.body.dataset.scene = name;
-  $('home').hidden = name !== 'home';
-  $('talk').hidden = name !== 'talk';
-  $('caption').hidden = name !== 'sew' && name !== 'quilt';
-  $('end').hidden = name !== 'end';
-  $('story').hidden = name !== 'story';
-  $('book').hidden = name !== 'read' && name !== 'look';
-  $('leave').hidden = ['home', 'sew', 'end'].includes(name);
-  $('quilt').inert = name !== 'quilt';
+  for (const id of new Set(Object.values(SCENES))) $(id).hidden = id !== SCENES[name];
+  if (name !== 'talk' && name !== 'look') $('heard').hidden = true;
+  $('mine').hidden = !allPages().length;
+  scrollTo(0, 0);
   keepWay();
-  fit();
   keepLight();
 }
 
@@ -95,7 +83,7 @@ window.onpopstate = ({ state }) => {
   const steps = state ?? 0;
   // When a button has led back, the screen is there already.
   if (steps >= stepsAway()) return;
-  if (steps) openQuilt();
+  if (steps) openPages();
   else leave();
 };
 
@@ -112,39 +100,14 @@ async function keepLight() {
   (await on)?.release();
 }
 
-function bubble(says, means = '', lang = 'en-IN') {
-  $('bubble').className = says.length > 38 ? 'bubble long' : 'bubble';
+/** Shows a line of his, and what it means in English. */
+function show(says, means = '', lang = 'en-IN') {
+  $('aryan').classList.remove('intro');
+  $('says').className = says.length > 38 ? 'says long' : 'says';
   $('says').textContent = says;
   $('says').lang = code(lang);
   $('means').textContent = means;
-  fit();
 }
-
-/** On a small screen, a line that would not fit above him gets smaller letters. If they get too small, the translation goes. */
-function fit() {
-  const [says, means] = [$('says'), $('means')];
-  says.style.fontSize = '';
-  means.hidden = false;
-  const crowded = () => $('bubble').getBoundingClientRect().top < 6 || touch($('bubble'), $('leave'), 4) || says.scrollWidth > says.clientWidth;
-  let size = parseFloat(getComputedStyle(says).fontSize);
-  while (size > 11 && crowded()) {
-    if (size < 16 && !means.hidden) {
-      means.hidden = true;
-    } else {
-      size -= 1;
-      says.style.fontSize = `${size}px`;
-    }
-  }
-  $('title').classList.toggle('covered', touch($('bubble'), $('title'), 2));
-  $('moon').classList.toggle('covered', touch($('bubble'), $('moon')) || touch($('leave'), $('moon')));
-}
-/** Round corners and the space around letters make up for a small `overlap`. */
-function touch(first, second, overlap = 10) {
-  const [one, other] = [first, second].map((element) => element.getBoundingClientRect());
-  return one.top < other.bottom - overlap && other.top < one.bottom - overlap && one.right > other.left && one.left < other.right;
-}
-addEventListener('resize', fit);
-document.fonts.addEventListener('loadingdone', fit);
 
 function talkState(state, hint) {
   const waiting = state === 'waiting';
@@ -158,9 +121,8 @@ function talkState(state, hint) {
   $('way').hidden = !waiting;
   $('enough').hidden = !waiting || !night?.turns;
   // On the very first night, people read the page easily and then did not know how to begin.
-  $('begin').hidden = !waiting || Boolean(night?.turns) || allPatches().length > 0;
+  $('begin').hidden = Boolean(night?.turns) || allPages().length > 0;
   if (waiting) {
-    sew(0);
     if (typing()) $('words').focus({ preventScroll: true });
   }
 }
@@ -170,22 +132,13 @@ const typing = () => document.body.dataset.way === 'type';
 function talkBy(way) {
   document.body.dataset.way = way;
   $('way').textContent = typing() ? 'Talk instead' : 'Type instead';
-  $('heard').hidden = true;
 }
 
 function explain(trouble) {
   child.mood('waiting');
-  bubble(TROUBLE[trouble] ?? TROUBLE.no_answer);
-  $('bubble').classList.add('trouble');
+  show(TROUBLE[trouble] ?? TROUBLE.no_answer);
+  $('says').classList.add('trouble');
 }
-
-// One stitch for every second he can listen.
-$('stitches').innerHTML = Array.from(
-  { length: LONGEST },
-  (_, i) => `<rect x="-4.6" y="-75" width="9.2" height="4.2" rx="2.1" transform="rotate(${(i * 360) / LONGEST})"/>`,
-).join('');
-const stitches = [...$('stitches').children];
-const sew = (seconds) => stitches.forEach((stitch, i) => stitch.classList.toggle('sewn', i < seconds));
 
 /* The language he talks in */
 
@@ -203,7 +156,7 @@ $('lang').value = recall('picked') ?? '';
 /* What Aryan says */
 
 /** The first time he says who he is. After that he asks what he always asks. */
-const greeting = () => fixed(allPatches().length ? 'ask_next' : 'hello');
+const greeting = () => fixed(allPages().length ? 'ask_next' : 'hello');
 
 /** One of his fixed lines. If he cannot speak your language, he says it in Hindi. */
 function fixed(name, lang = night.lang) {
@@ -224,7 +177,7 @@ const prepare = (...lines) => lines.forEach((line) => voice.load(line.voice).cat
 async function say(line, mood) {
   const mine = step;
   child.mood(mood);
-  bubble(line.says, line.means, line.lang);
+  show(line.says, line.means, line.lang);
   try {
     await voice.play(line.voice, mood === 'dreaming' ? 0.5 : 1);
   } catch (error) {
@@ -309,8 +262,8 @@ async function readPhoto(photo) {
 function openBook(page, lit = -1) {
   const looking = lit >= 0;
   scene(looking ? 'look' : 'read');
-  $('book').classList.toggle('dark', looking);
-  $('close').textContent = looking ? 'Close it and tell him again' : 'I’ve read it. Close the book';
+  $('book').classList.toggle('look', looking);
+  $('close').textContent = looking ? 'Close the page and tell him again' : 'I’ve read it. Close the page';
 
   if (page.photo) {
     layOutPhoto($('leaf'), page, page.boxes[lit]);
@@ -323,8 +276,14 @@ function openBook(page, lit = -1) {
   );
   $('leaf').lang = page.lang ?? '';
   $('leaf').replaceChildren(title, credit, ...paragraphs);
-  // The paragraph to read again comes close to the top, so that even a long one can be read from its first line.
-  $('leaf').scrollTop = (paragraphs[lit]?.offsetTop ?? 0) - 44;
+  $('leaf').scrollTop = topFor(paragraphs[lit], paragraphs[lit - 1]);
+}
+
+/** The paragraph to read again comes close to the top, below the one before it if there is room for both. */
+function topFor(lit, before) {
+  if (!lit) return 0;
+  const both = before && lit.offsetTop + lit.offsetHeight - before.offsetTop < $('leaf').clientHeight * 0.8;
+  return both ? before.offsetTop - 12 : lit.offsetTop - Math.min(100, $('leaf').clientHeight / 5);
 }
 
 function closeBook() {
@@ -351,7 +310,7 @@ function ask(line) {
 async function startRecording() {
   const mine = newStep();
   night.unheard = null;
-  sew(0);
+  $('button').style.setProperty('--time', 0);
   child.mood('listening');
   // The browser may be asking for the microphone now. A second tap must not start twice.
   $('button').disabled = true;
@@ -359,7 +318,7 @@ async function startRecording() {
     await recorder.start({
       onSound(loudness, seconds) {
         $('button').style.setProperty('--loud', loudness.toFixed(2));
-        sew(seconds);
+        $('button').style.setProperty('--time', (seconds / LONGEST).toFixed(3));
       },
       onFull: finishTelling,
     });
@@ -402,9 +361,7 @@ async function takeIn(telling) {
   const answer = tell(telling);
 
   // He hums while Sarvam works, and his next line is fetched meanwhile.
-  const hum = say(fixed(night.turns ? 'oh_really' : 'thinking'), 'thinking').then((still) => {
-    if (still) $('bubble').classList.add('dots');
-  });
+  const hum = say(fixed(night.turns ? 'oh_really' : 'thinking'), 'thinking');
   answer.then((result) => {
     if (mine !== step) return;
     const { look, next } = result;
@@ -479,8 +436,8 @@ async function react(result) {
   night.spoken = spoken;
   remember('lang', lang);
   const words = Object.assign(document.createElement('bdi'), { lang: spoken ? code(spoken) : '', textContent: heard });
-  $('heard').replaceChildren('He heard: “', words, '”');
-  $('heard').hidden = typing();
+  $('heard').replaceChildren('You said: “', words, '”');
+  $('heard').hidden = false;
   $('words').value = '';
   if (night.reminding) {
     takeReminder(took);
@@ -538,7 +495,7 @@ async function lookAgain({ why, para, line, about }) {
   openBook(page, para);
   // His question stays on the screen while you look for the answer.
   if (await say(please, 'confused')) {
-    bubble(question.says, question.means, question.lang);
+    show(question.says, question.means, question.lang);
   }
 }
 
@@ -554,18 +511,11 @@ async function goToSleep() {
   const wonder = wonderAsleep(night);
   const lastWords = say(fixed('sleepy'), 'sleepy').then((still) => still && child.mood('asleep'));
 
-  if (told.length) {
-    const patches = sewOn(page, night);
-    $('caption').textContent =
-      patches.length > 1 ? `Your page is patch ${patches.length} in his quilt` : 'Your page is now a patch in his quilt';
-    scene('sew');
-    await Promise.all([drawQuilt($('quilt'), patches, true), lastWords]);
-    if (night !== tonight) return;
-  }
+  if (told.length) addPage(page, night);
   endCard({
     recap: lookBack ? 'One bit sent you back to the page:' : 'He is still asking in his sleep.',
     kept: lookBack && page.paragraphs[lookBack.para],
-    later: lookBack ? 'By tomorrow he will forget it.' : READ_ON,
+    later: lookBack ? 'By tomorrow he will forget it, and you can remind him.' : READ_ON,
     more: 'Read another page',
     days: 1,
     skip: true,
@@ -614,19 +564,25 @@ function endCard({ recap, kept, later, more, days, skip = false }) {
     $('calendar').textContent = days === 1 ? 'Remind me tomorrow' : `Remind me in ${days} days`;
   }
   $('skip').hidden = !skip;
+  $('saved').hidden = !skip || !allPages().length;
 }
 
-/** On the first screen he has forgotten something, or still wants to know something, or asks what he always asks. */
+/** On the first screen he has forgotten something, or still wants to know something. */
 function greet() {
   const bit = dueToday();
   const lang = favouriteLang();
-  const wonder = wonderIn(lang);
-  const line = bit ? fixed('forgot_bit', $('lang').value || bit.line.lang) : (wonder ?? fixed('ask_next', lang));
+  const line = bit ? fixed('forgot_bit', $('lang').value || bit.line.lang) : (wonderIn(lang) ?? fixed('ask_next', lang));
   child.mood(bit ? 'confused' : 'waiting');
-  bubble(line.says, line.means, line.lang);
-  $('bubble').classList.toggle('big', !bit && !wonder);
-  fit();
+  if (bit || allPages().length) show(line.says, line.means, line.lang);
+  else introduce();
   return line;
+}
+
+// Until you have told him a page, the first screen says what this is.
+const INTRO = [$('says').textContent, $('means').textContent];
+function introduce() {
+  show(...INTRO);
+  $('aryan').classList.add('intro');
 }
 
 async function leave() {
@@ -640,40 +596,40 @@ function goHome() {
   scene('home');
   const bit = dueToday();
   $('home').classList.toggle('due', Boolean(bit));
-  const told = showPatches();
-  $('again').hidden = !bit;
-  $('onward').hidden = Boolean(bit) || !told;
-  $('welcome').hidden = Boolean(bit) || told > 0;
+  $('remind').hidden = !bit;
   $('remind').onclick = () => remindHim(bit);
-  $('see').hidden = !told;
+  $('news').hidden = !bit && !allPages().length;
+  $('news').textContent = bit ? 'He has forgotten a bit of what you told him.' : 'He still wants to know. Read on, and tell him.';
   greet();
 }
 
-/* His quilt */
+/* My pages */
 
-function showPatches() {
-  const patches = allPatches();
-  drawQuilt($('quilt'), patches);
-  $('newest').innerHTML = newest(patches, 5);
-  return patches.length;
-}
+const dated = (day, style) => new Date(day).toLocaleDateString('en-IN', { day: 'numeric', ...style });
 
-function openQuilt() {
+function openPages() {
   newStep();
-  bubble('');
-  child.mood('happy');
-  $('caption').textContent = 'Touch a patch to read what you told him';
-  scene('quilt');
+  night = null;
+  const rows = allPages().map((page) => {
+    const row = Object.assign(document.createElement('button'), { className: 'row', type: 'button', onclick: () => openStory(page) });
+    const title = Object.assign(document.createElement('span'), { dir: 'auto', textContent: titleOf(page) });
+    // The first version kept no days.
+    const day = Object.assign(document.createElement('small'), { textContent: page.day ? dated(page.day, { month: 'short' }) : '' });
+    row.append(title, day);
+    return row;
+  });
+  $('list').replaceChildren(...rows.reverse());
+  scene('pages');
 }
 
 /** He remembers this page, the way you told it. */
-function openPatch(patch) {
+function openStory(page) {
   newStep();
-  // The patches of the first versions kept only a letter.
-  const { told = [], spoken, lang, day } = patch;
-  $('which').textContent = titleOf(patch);
+  // The first version kept only the start of the page.
+  const { told = [], spoken, lang, day } = page;
+  $('which').textContent = titleOf(page);
   $('when').textContent = day
-    ? `You told him on ${new Date(day).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`
+    ? `You told him on ${dated(day, { month: 'long', year: 'numeric' })}`
     : 'You told him this one before he kept your words.';
   $('told').replaceChildren(
     ...told.map((words, i) => {
@@ -683,14 +639,8 @@ function openPatch(patch) {
     }),
   );
   scene('story');
-  $('told').scrollTop = 0;
   $('back').focus({ preventScroll: true });
   say(fixed('remembered', favouriteLang()), 'happy').then((still) => still && child.mood('waiting'));
-}
-
-function touchPatch({ target }) {
-  const patch = target.closest('[data-nth]');
-  if (patch) openPatch(allPatches()[patch.dataset.nth]);
 }
 
 /* The next evening */
@@ -714,9 +664,11 @@ async function skipToTomorrow() {
   const mine = newStep();
   const { page, forgotten } = night;
   scene('sleep');
-  const dayGoesBy = $('day').getAnimations().map(({ finished }) => finished);
+  child.mood('asleep');
+  show('The next evening…');
+  const dayGoesBy = new Promise((resolve) => setTimeout(resolve, 1800));
   forgotten.then((bit) => bit && prepare(fixed('forgot_bit', bit.line.lang), bit.line));
-  const [{ value: bit }] = await Promise.allSettled([forgotten, ...dayGoesBy]);
+  const [{ value: bit }] = await Promise.allSettled([forgotten, dayGoesBy]);
   if (mine !== step) return;
   if (bit) remindHim({ ...bit, page: await page });
   else goHome();
@@ -777,9 +729,18 @@ async function takeReminder(took) {
 /* Taps */
 
 $('lang').onchange = ({ target }) => {
-  newStep();
   remember('picked', target.value);
-  voice.play(greet().voice).catch(console.warn);
+  if (atHome()) {
+    newStep();
+    voice.play(greet().voice).catch(console.warn);
+    return;
+  }
+  // During a night he goes on in the new language. If you have not told him anything yet, he asks again.
+  if (!night) return;
+  night.lang = target.value || night.lang;
+  if (document.body.dataset.scene !== 'talk' || $('talk').className !== 'talk waiting' || night.question) return;
+  newStep();
+  say(greeting(), 'happy').then((still) => still && child.mood('waiting'));
 };
 document.querySelectorAll('[data-sample]').forEach((button) => {
   button.onclick = () => openSample(button.dataset.sample);
@@ -852,14 +813,11 @@ $('enough').onclick = () => {
   goToSleep();
 };
 $('skip').onclick = skipToTomorrow;
-$('see').onclick = $('back').onclick = openQuilt;
-$('quilt').onclick = touchPatch;
-$('quilt').onkeydown = (event) => {
-  if (event.key !== 'Enter' && event.key !== ' ') return;
-  event.preventDefault();
-  touchPatch(event);
+$('mine').onclick = $('see').onclick = $('back').onclick = async () => {
+  if (listening) await stopRecording();
+  openPages();
 };
-$('more').onclick = $('leave').onclick = leave;
+$('more').onclick = $('another').onclick = $('leave').onclick = leave;
 
 // Phones keep a page open for days. When you come back to it, he may have forgotten something.
 document.onvisibilitychange = () => {
@@ -867,8 +825,6 @@ document.onvisibilitychange = () => {
   const news = Boolean(dueToday()) !== $('home').classList.contains('due');
   if (!document.hidden && atHome() && news) goHome();
 };
-
-window.onresize = showPatches;
 
 talkBy('talk');
 goHome();

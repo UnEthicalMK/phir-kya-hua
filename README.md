@@ -1,6 +1,6 @@
 # Phir Kya Hua?
 
-[![Aryan looks over his quilt at night and asks: Phir kya hua?](https://phir-kya-hua.vercel.app/api/picture)](https://phir-kya-hua.vercel.app)
+[![Aryan, a six-year-old boy, asks: Phir kya hua?](https://phir-kya-hua.vercel.app/api/picture)](https://phir-kya-hua.vercel.app)
 
 **Read a page. Close the book. Tell Aryan about it.**
 
@@ -15,7 +15,7 @@ If you mix something up, he does not say "wrong". He gets confused:
 > **You:** Hamid ne mele mein khilauna kharida. Ghar aaya toh Dadi ro padin.
 > **Aryan:** Khilauna? Phir Dadi ro kyun padin?
 
-Then the app opens your page again with every light off except one: the paragraph that answers him. You read those few lines once more, close the book, and tell him again. "Ohh, ab samjha!"
+Then the app opens your page again and marks one paragraph in yellow: the one that answers him. You read those few lines once more, close the book, and tell him again. "Ohh, ab samjha!"
 
 He ends every night with two reasons to come back.
 
@@ -29,10 +29,10 @@ Most of what we read is gone in a week, because we never have to bring it back t
 1. **Read** a page or two, on paper or on a screen.
 2. **Show him the page**, so that he can follow: a photo of the book, or a screenshot. On a computer you can also paste the picture or drop it. Then close the book.
 3. **Tell him**, for up to half a minute at a time, or type to him if the room is quiet. He asks what happened next, or why. If your connection breaks, he keeps what you said: tap **Send it again**.
-4. **Look back, once.** If you mix something up, or you tell him that you don't remember, one paragraph lights up on your own page.
-5. **He falls asleep** when you reach the end of the page, or after five turns. The page is sewn into his quilt, with its first letter on the patch, so you can see how much you have read. Touch the patch on any other day, and you can read it the way you told it.
+4. **Look back, once.** If you mix something up, or you tell him that you don't remember, one paragraph is marked on your own page.
+5. **He falls asleep** when you reach the end of the page, or after five turns. The page goes into **My pages**, so you can see how much you have read. Open it on any other day, and you can read it the way you told it.
 6. **In his sleep he asks one more thing** that you have not told him. His question waits for you until you have read on.
-7. **Tomorrow he has forgotten a bit.** You remind him from memory. If you have forgotten it too, the paragraph lights up again. He asks once more after three days, and after a week. **Remind me tomorrow** puts it in your phone's calendar, so that you come back.
+7. **Tomorrow he has forgotten a bit.** You remind him from memory. If you have forgotten it too, the paragraph is marked again. He asks once more after three days, and after a week. **Remind me tomorrow** puts it in your phone's calendar, so that you come back.
 
 To see step 7 without waiting a day, tap **Skip to tomorrow** when he has fallen asleep.
 
@@ -50,7 +50,7 @@ To see step 7 without waiting a day, tap **Skip to tomorrow** when he has fallen
 | Hears the telling, in the words you used | Saaras v4 |
 | Names the language, if you type in English letters | Sarvam Language Identification |
 | Names the language, if you type in any other letters | Sarvam Prism |
-| Decides if anything got mixed up, and picks the paragraph to light up | Sarvam Prism |
+| Decides if anything got mixed up, and picks the paragraph to mark | Sarvam Prism |
 | Looks for the places that may be mixed up | Sarvam 105B |
 | Writes what Aryan asks: tonight, in his sleep, and tomorrow | Sarvam 105B Conversations |
 | Picks the better of two questions, the one that goes with your telling | Sarvam Prism |
@@ -67,11 +67,11 @@ flowchart TD
     whole -->|no| find["Two 105B models look for<br/>the places that don't fit"]
     find --> weigh{{"Prism: four questions<br/>about every place"}}
     weigh -->|not all agree| next
-    weigh -->|all agree| light["He gets confused, and<br/>one paragraph lights up"]
+    weigh -->|all agree| doubt["He gets confused, and<br/>one paragraph is marked"]
     next --> speak(["Bulbul v3 speaks as Aryan"])
-    light --> speak
-    classDef lamp fill:#ffe2a0,stroke:#c98a1b,color:#231a1d
-    class light lamp
+    doubt --> speak
+    classDef marked fill:#ffe27a,stroke:#d9b53a,color:#17181c
+    class doubt marked
 ```
 
 The two 105B models start looking before Prism has answered, so that a mix-up does not take longer to find. Most tellings are right, and then nobody waits for them.
@@ -127,7 +127,7 @@ Import the repository in [Vercel](https://vercel.com/new), add `SARVAM_API_KEY` 
 ## Where things are
 
 ```
-public/    the page itself: Aryan's face, his quilt, the microphone, his voice, his memory
+public/    the page itself: Aryan's face, your pages, the microphone, his voice, his memory
 api/       page.js reads your page, tell.js hears a telling, speak.js speaks a line,
            wonder.js asks one more thing in his sleep, tomorrow.js picks what he
            forgets, remind.js hears your reminder, calendar.js makes the calendar entry,
@@ -139,8 +139,8 @@ tests/     tests, and the tellings
 
 ## Privacy
 
-The key stays on the server. The app has no accounts and no database. A photo or a recording goes to Sarvam to be read or heard, and the app itself keeps neither. Your patches with what you told him, the language you picked, what he still wants to know, and what he will ask you tomorrow with the text of that page are kept in your own browser. The microphone is on only while you are telling him something.
+The key stays on the server. The app has no accounts and no database. A photo or a recording goes to Sarvam to be read or heard, and the app itself keeps neither. Your pages with what you told him, the language you picked, what he still wants to know, and what he will ask you tomorrow with the text of that page are kept in your own browser. The microphone is on only while you are telling him something.
 
 ## Credits
 
-Both pages in the app are new, short retellings, written for this project: the end of Premchand's *Idgah* (1933), and the king's chariot from the *Milinda Panha*, which is about 2,000 years old. The fonts are the [Baloo 2](https://fonts.google.com/?query=baloo) family by Ek Type, [Tiro Devanagari Hindi](https://fonts.google.com/specimen/Tiro+Devanagari+Hindi) by Tiro Typeworks, and Google's [Noto](https://fonts.google.com/noto) for Urdu, Kashmiri, Santali and Manipuri.
+Both pages in the app are new, short retellings, written for this project: the end of Premchand's *Idgah* (1933), and the king's chariot from the *Milinda Panha*, which is about 2,000 years old. The fonts are the [Anek](https://fonts.google.com/?query=anek) family by Ek Type and Google's [Noto](https://fonts.google.com/noto) for Urdu, Kashmiri, Santali and Manipuri.

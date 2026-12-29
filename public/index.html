@@ -5,119 +5,115 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Phir Kya Hua?</title>
   <meta name="description" content="Read a page of any book, close it, and tell Aryan about it. He always wants to know what happened next.">
-  <meta name="theme-color" content="#1a2442">
-  <!-- It is night here already, so a phone that darkens every page can leave this one alone. -->
+  <meta name="theme-color" content="#ffffff">
+  <!-- A phone that darkens every page should leave this one alone: the yellow lines need the white around them. -->
   <meta name="color-scheme" content="only light">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://phir-kya-hua.vercel.app/">
   <meta property="og:title" content="Phir Kya Hua?">
   <meta property="og:description" content="Read a page. Close the book. Tell Aryan about it. He always wants to know what happened next.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ffe3a1'/%3E%3Cg transform='translate(-13.9 -10.2) scale(0.255)'%3E%3Cpath d='M88 188a18 18 0 1 0 0 36M272 188a18 18 0 1 1 0 36' fill='%23c58450'/%3E%3Cpath d='M180 96C238 96 270 136 272 190C274 244 234 278 180 278C126 278 86 244 88 190C90 136 122 96 180 96Z' fill='%23c58450'/%3E%3Cpath d='M92 196C88 206 79 204 78 193C70 122 114 74 181 74C250 74 290 122 282 193C281 204 272 206 268 196C264 172 254 158 240 147C231 140 225 133 221 124C206 146 170 160 130 157C110 162 97 176 92 196Z' fill='%232b1f22'/%3E%3Cpath d='M168 84C166 62 180 46 206 45C214 45 220 41 224 35C227 50 217 59 205 59C194 60 190 70 190 84Z' fill='%232b1f22'/%3E%3Cg fill='%232b1a17'%3E%3Cellipse cx='146' cy='207' rx='15' ry='18'/%3E%3Cellipse cx='214' cy='207' rx='15' ry='18'/%3E%3C/g%3E%3Cpath d='M158 240Q180 258 202 240' fill='none' stroke='%236b2323' stroke-width='9' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23e4e8f0'/%3E%3Cg transform='translate(-13.9 -10.2) scale(0.255)'%3E%3Cpath d='M88 188a18 18 0 1 0 0 36M272 188a18 18 0 1 1 0 36' fill='%23c58450'/%3E%3Cpath d='M180 96C238 96 270 136 272 190C274 244 234 278 180 278C126 278 86 244 88 190C90 136 122 96 180 96Z' fill='%23c58450'/%3E%3Cpath d='M92 196C88 206 79 204 78 193C70 122 114 74 181 74C250 74 290 122 282 193C281 204 272 206 268 196C264 172 254 158 240 147C231 140 225 133 221 124C206 146 170 160 130 157C110 162 97 176 92 196Z' fill='%232b1f22'/%3E%3Cpath d='M168 84C166 62 180 46 206 45C214 45 220 41 224 35C227 50 217 59 205 59C194 60 190 70 190 84Z' fill='%232b1f22'/%3E%3Cg fill='%232b1a17'%3E%3Cellipse cx='146' cy='207' rx='15' ry='18'/%3E%3Cellipse cx='214' cy='207' rx='15' ry='18'/%3E%3C/g%3E%3Cpath d='M158 240Q180 258 202 240' fill='none' stroke='%236b2323' stroke-width='9' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Baloo+Bhai+2:wght@500;700&family=Baloo+Bhaina+2:wght@500;700&family=Baloo+Chettan+2:wght@500;700&family=Baloo+Da+2:wght@500;700&family=Baloo+Paaji+2:wght@500;700&family=Baloo+Tamma+2:wght@500;700&family=Baloo+Tammudu+2:wght@500;700&family=Baloo+Thambi+2:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Sans+Meetei+Mayek:wght@500;700&family=Noto+Sans+Ol+Chiki:wght@500;700&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..700&family=Anek+Devanagari:wght@400..700&family=Anek+Gujarati:wght@400..700&family=Anek+Gurmukhi:wght@400..700&family=Anek+Kannada:wght@400..700&family=Anek+Latin:wght@400..700&family=Anek+Malayalam:wght@400..700&family=Anek+Odia:wght@400..700&family=Anek+Tamil:wght@400..700&family=Anek+Telugu:wght@400..700&family=Noto+Nastaliq+Urdu:wght@400..700&family=Noto+Sans+Meetei+Mayek:wght@400..700&family=Noto+Sans+Ol+Chiki:wght@400..700&display=swap">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body data-scene="home">
-  <div class="sky" id="sky" aria-hidden="true"><i class="moon" id="moon"></i></div>
-  <div class="day" id="day" aria-hidden="true"><i class="sun"></i></div>
-
   <header>
-    <h1 id="title">Phir Kya Hua?</h1>
-    <button class="leave" id="leave" type="button" aria-label="Back to the start" title="Back to the start" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16"/></svg></button>
+    <h1><button id="leave" type="button">Phir Kya Hua?</button></h1>
+    <button id="mine" type="button" hidden>My pages</button>
+    <label class="tongue">
+      <span>Aryan speaks</span>
+      <select id="lang"><option value="">your language</option></select>
+    </label>
   </header>
 
   <main>
-    <div class="bubble big" id="bubble" role="status" aria-live="polite">
-      <p class="says" id="says" lang="hi" dir="auto">फिर क्या हुआ?</p>
-      <p class="means" id="means">Then what happened?</p>
-    </div>
-    <div class="behind" id="behind"></div>
-
-    <section class="front">
-      <div class="quilt" id="quilt" role="group" aria-label="Aryan’s quilt"></div>
-
-      <div class="card" id="home">
-        <div id="welcome">
-          <p class="pitch">Read a page. Close the book. <br>Tell Aryan about it.</p>
-          <p id="note">Any book will do, from a novel to philosophy. Mix something up, and he gets confused and shows you the bit to read again.</p>
+    <section class="aryan intro" id="aryan">
+      <div class="face" id="face"></div>
+      <div class="words">
+        <div class="line" role="status" aria-live="polite">
+          <p class="says" id="says" lang="en" dir="auto">Read a page.
+Then tell Aryan about it.</p>
+          <p class="means" id="means">He is six and wants to know everything. If you mix something up, he gets confused and shows you the lines to read again.</p>
         </div>
-        <p class="pitch" id="onward" hidden>He still wants to know. <br>Read on, and tell him.</p>
-        <div id="again" hidden>
-          <p class="pitch">He has forgotten a bit <br>of what you told him.</p>
-          <button class="main" id="remind" type="button">Remind him</button>
-        </div>
-        <button class="see" id="see" type="button" hidden>
-          <span class="newest" id="newest"></span>
-          <span>See his quilt</span>
-        </button>
-        <label class="main" id="add" for="photo">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5l1.5-2.5h6L16.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.4"/></svg>
-          <span>Add a photo or screenshot<small>English or any Indian language</small></span>
-        </label>
-        <input class="unseen" id="photo" type="file" accept="image/*">
-        <p class="drop">You can also paste the picture, or drop it here.</p>
-        <div class="ours">
-          <p>Or try ours:</p>
-          <button class="plain" type="button" data-sample="idgah">A story</button>
-          <button class="plain" type="button" data-sample="chariot">An idea</button>
-        </div>
-        <p class="talks">
-          <label for="lang">He talks in</label>
-          <select id="lang"><option value="">the language you speak</option></select>
-        </p>
-      </div>
-
-      <div class="talk" id="talk" hidden>
-        <button class="button" id="button" type="button" aria-describedby="hint">
-          <svg class="stitches" id="stitches" viewBox="-80 -80 160 160" aria-hidden="true"></svg>
-          <svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
-          <span class="stop" aria-hidden="true"></span>
-          <span class="unseen" id="action">Tell him</span>
-        </button>
-        <p class="hint" id="hint">Tap and tell him what you read</p>
-        <button class="plain" id="resend" type="button" hidden>Send it again</button>
-        <form class="typing" id="typing">
-          <textarea id="words" dir="auto" rows="3" maxlength="1000" enterkeyhint="send" aria-describedby="anyway"></textarea>
-          <button class="main" id="send">Tell him</button>
-          <p class="hint" id="anyway">Any language, in any letters</p>
-        </form>
-        <p class="heard" id="begin" hidden>Use your own words. You can begin with <br><b>“This page was about…”</b></p>
         <p class="heard" id="heard" hidden></p>
-        <div class="others">
-          <button class="link" id="way" type="button">Type instead</button>
-          <button class="link" id="enough" type="button" hidden>That’s all for tonight</button>
-        </div>
       </div>
-
-      <p class="hint" id="caption" hidden></p>
-
-      <div class="card" id="end" hidden>
-        <p class="pitch" id="recap"></p>
-        <p class="kept" id="kept" dir="auto"></p>
-        <p id="later"></p>
-        <button class="main" id="more" type="button"></button>
-        <div class="pair">
-          <a class="plain" id="calendar" hidden></a>
-          <button class="plain" id="skip" type="button">Skip to tomorrow</button>
-        </div>
-      </div>
-
-      <div class="card" id="story" hidden>
-        <p class="pitch" id="which" dir="auto"></p>
-        <p id="when"></p>
-        <div class="told" id="told"></div>
-        <button class="main" id="back" type="button">Back to his quilt</button>
-      </div>
-
-      <article class="book" id="book" hidden>
-        <div class="leaf" id="leaf"></div>
-        <div class="foot"><button class="main" id="close" type="button"></button></div>
-      </article>
     </section>
 
-    <div class="hands" id="hands"></div>
+    <section class="home" id="home">
+      <p class="news" id="news" hidden></p>
+      <button class="main" id="remind" type="button" hidden>Remind him</button>
+      <div class="add" id="add">
+        <div>
+          <h2>Your page</h2>
+          <p>A photo or screenshot, in English or any Indian language.<span class="drop"> You can also paste it, or drop it here.</span></p>
+        </div>
+        <input class="unseen" id="photo" type="file" accept="image/*">
+        <label class="main" for="photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5l1.5-2.5h6L16.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.4"/></svg>
+          Add a page
+        </label>
+      </div>
+      <div class="rows">
+        <p>No book beside you? Read one of ours.</p>
+        <button class="row" type="button" data-sample="idgah"><span><b>Idgah</b>, the end of Premchand’s story</span></button>
+        <button class="row" type="button" data-sample="chariot"><span><b>The King’s Chariot</b>, an idea from the Milinda Panha</span></button>
+      </div>
+    </section>
+
+    <section class="talk" id="talk" hidden>
+      <p class="begin" id="begin" hidden>Tell him in your own words. You can begin with <b>“This page was about…”</b></p>
+      <button class="button" id="button" type="button" aria-describedby="hint">
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><circle id="seconds" cx="50" cy="50" r="47" pathLength="1"/></svg>
+        <svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+        <span class="stop" aria-hidden="true"></span>
+        <span class="unseen" id="action">Tell him</span>
+      </button>
+      <p class="hint" id="hint">Tap and tell him what you read</p>
+      <button class="plain" id="resend" type="button" hidden>Send it again</button>
+      <form class="typing" id="typing">
+        <textarea id="words" dir="auto" rows="3" maxlength="1000" enterkeyhint="send" aria-describedby="anyway"></textarea>
+        <button class="main" id="send">Tell him</button>
+        <p id="anyway">Any language, in any letters</p>
+      </form>
+      <div class="others">
+        <button class="link" id="way" type="button">Type instead</button>
+        <button class="link" id="enough" type="button" hidden>That’s all for tonight</button>
+      </div>
+    </section>
+
+    <article class="book" id="book" hidden>
+      <div class="leaf" id="leaf"></div>
+      <button class="main" id="close" type="button"></button>
+    </article>
+
+    <section class="end" id="end" hidden>
+      <p id="recap"></p>
+      <p class="kept" id="kept" dir="auto"></p>
+      <p id="later"></p>
+      <button class="main" id="more" type="button"></button>
+      <div class="pair">
+        <a class="plain" id="calendar" hidden></a>
+        <button class="plain" id="skip" type="button">Skip to tomorrow</button>
+      </div>
+      <p class="saved" id="saved">What you told him is in <button class="link" id="see" type="button">My pages</button></p>
+    </section>
+
+    <section class="pages" id="pages" hidden>
+      <h2>My pages</h2>
+      <p>What you told Aryan. It is kept only in this browser.</p>
+      <div class="rows" id="list"></div>
+      <button class="main" id="another" type="button">Tell him a new page</button>
+    </section>
+
+    <section class="story" id="story" hidden>
+      <h2 id="which" dir="auto"></h2>
+      <p id="when"></p>
+      <div class="told" id="told"></div>
+      <button class="plain" id="back" type="button">Back to My pages</button>
+    </section>
   </main>
 </body>
 </html>

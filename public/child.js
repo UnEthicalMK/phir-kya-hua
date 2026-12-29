@@ -4,16 +4,14 @@
 // drawing there, so his hair and head overshoot a little, the way a
 // six-year-old does everything.
 
-import { attributes, face, HANDS, HEAD } from './face.js';
+import { attributes, face, HEAD, view } from './face.js';
 
-const svg = (inside) => `<svg viewBox="0 0 360 340" aria-hidden="true" focusable="false">${inside}</svg>`;
-
-/** Puts Aryan into two layers: his head goes behind the quilt or the book, and his hands in front of it. */
-export function drawChild(behind, front) {
-  behind.innerHTML = svg(HEAD);
-  front.innerHTML = svg(HANDS);
+/** Draws Aryan into this element. It cuts his picture to a circle. */
+export function drawChild(element) {
+  element.innerHTML = `<svg aria-hidden="true" focusable="false">${HEAD}</svg>`;
+  const drawing = element.firstChild;
   const parts = {};
-  for (const element of behind.querySelectorAll('[data-part]')) (parts[element.dataset.part] ??= []).push(element);
+  for (const part of drawing.querySelectorAll('[data-part]')) (parts[part.dataset.part] ??= []).push(part);
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let target = face('waiting');
@@ -31,6 +29,7 @@ export function drawChild(behind, front) {
     const breath = calm.matches ? 0 : Math.sin(time / 900) * 1.6;
     spoken += (voice - spoken) * 0.45;
 
+    drawing.setAttribute('viewBox', view(now.curl));
     for (const [name, looks] of Object.entries(attributes(now, { blink, spoken, breath }))) {
       parts[name].forEach((element, i) => {
         for (const [key, value] of Object.entries(looks[i] ?? looks)) element.setAttribute(key, value);
@@ -58,7 +57,6 @@ export function drawChild(behind, front) {
   return {
     mood(name) {
       target = face(name);
-      behind.dataset.mood = name;
     },
     /** How loud he is right now, from 0 to 1. It opens his mouth. */
     mouth(level) {

@@ -58,9 +58,8 @@ function tuftOutline(points, curl) {
   return `M${[...left, ...right].join('L')}Z`;
 }
 
-/** His head and body, behind the quilt or the book. Everything that moves is a part with a name. */
+/** His head and shoulders. Everything that moves is a part with a name. */
 export const HEAD = `
-  <path d="M34 142 C28 112 52 96 84 102 C142 112 218 112 276 102 C308 96 332 112 326 142 C318 184 320 236 330 300 L30 300 C40 236 42 184 34 142Z" fill="#e9dec7"/>
   <g data-part="body">
     <path d="M92 340 C94 290 132 260 180 260 C228 260 266 290 268 340Z" fill="#e8a628"/>
     <g data-part="head">
@@ -94,16 +93,8 @@ export const HEAD = `
     </g>
   </g>`;
 
-/** His hands, which hold the edge from the front. It is at 262 of 340 from the top. */
-export const HANDS = [84, 276]
-  .map(
-    (x, side) => `
-  <g transform="translate(${x} 262) rotate(${side ? 5 : -5})">
-    <g fill="${SKIN}">${[-21, -7, 7, 21].map((dx, i) => `<rect x="${dx - 8}" y="${i % 3 ? -14 : -11}" width="16" height="${i % 3 ? 30 : 25}" rx="8"/>`).join('')}</g>
-    <path d="M-14 -2V8M0 -4V10M14 -2V8" fill="none" stroke="${SHADE}" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-  </g>`,
-  )
-  .join('');
+/** What the round picture of him shows. A question mark on his head (`curl` is 1) needs more room above it. */
+export const view = (curl = 0) => `${40 - 6 * curl} ${20 - 28 * curl} ${280 + 12 * curl} ${280 + 12 * curl}`;
 
 /**
  * What a face does to every part of the drawing. Parts that he has twice, and
